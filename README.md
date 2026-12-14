@@ -37,13 +37,6 @@ Start with [`wirepack/README.md`](wirepack/README.md).
 
 ## Build and test
 
-All implementations pass the tests: Rust, JavaScript / WebAssembly, Kotlin, Swift and Dart produce the
-same bytes as the Rust implementation for every interoperability case.
-
-`tools/run_local_tests.sh` runs every check below for the toolchains that are installed (missing ones are
-skipped) and exits with 1 if a check fails. Logs go to `test-logs/`. On a Mac, double-click
-`tools/run_local_tests.command` in Finder to run it in Terminal. The steps one by one:
-
 ```sh
 cd wirepack && cargo test --release && cargo build --release
 cd ../wirepack-wasm && ./build.sh

@@ -38,13 +38,6 @@ WirePack は独立した形式で、MessagePack との互換性はなく、そ�
 
 ## ビルドとテスト
 
-すべての言語版がテストを通過しています。Rust・JavaScript / WebAssembly・Kotlin・Swift・Dart のすべてで、相互運用テストの
-全ケースが Rust 版と同じバイト列になります。
-
-`tools/run_local_tests.sh` は、インストール済みのツールで下の確認をすべて実行し（入っていないツールの手順は飛ばします）、
-失敗があれば終了コード 1 で終わります。ログは `test-logs/` に出ます。Mac では Finder で `tools/run_local_tests.command` を
-ダブルクリックすると、ターミナルで実行できます。手順を 1 つずつ実行する場合：
-
 ```sh
 cd wirepack && cargo test --release && cargo build --release
 cd ../wirepack-wasm && ./build.sh
