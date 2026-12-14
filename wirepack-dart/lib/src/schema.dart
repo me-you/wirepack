@@ -577,7 +577,7 @@ class Schema {
     return Schema._(msgs);
   }
 
-  /// Codec of a message (values are Map<String, Object?>; missing fields and null are written as defaults)
+  /// Codec of a message (values are `Map<String, Object?>`; missing fields and null are written as defaults)
   MessageCodec<Map<String, Object?>?> message(String name) {
     final c = _codecs[name];
     if (c != null) return c;
