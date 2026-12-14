@@ -1,0 +1,2 @@
+message Row { id: string = 1; parent_id: string = 2; token: string = 3; sha1: string = 4; nonce: i64 = 5; }
+message Tokens { rows: [Row] = 1; }

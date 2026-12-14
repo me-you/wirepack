@@ -1,0 +1,17 @@
+{
+  "twitter": "Twitter search results",
+  "twitter_timeline": "Twitter timeline",
+  "github_events": "GitHub events",
+  "citm_catalog": "Ticket sales catalog",
+  "canada": "Canada borders (coordinates)",
+  "gsoc-2018": "Google Summer of Code",
+  "mesh": "3D mesh (number arrays)",
+  "marine_ik": "3D model (number arrays)",
+  "instruments": "Instrument data",
+  "update-center": "Jenkins plugin list",
+  "apache_builds": "Apache build list",
+  "random": "Random users",
+  "semanticscholar-corpus": "Papers (5,000)",
+  "google_maps_api_response": "Google Maps API",
+  "amazon_cellphones": "Amazon cell phones (tabular)"
+}

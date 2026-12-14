@@ -1,0 +1,19 @@
+// Schema inferred by `wirepack generate --infer`
+message Distance {
+  text: string = 1;
+  value: i64 = 2;
+}
+message Elements {
+  distance: Distance = 1;
+  duration: Distance = 2;
+  status: string = 3;
+}
+message Rows {
+  elements: [Elements] = 1;
+}
+message Root {
+  destination_addresses: [string] = 1;
+  origin_addresses: [string] = 2;
+  rows: [Rows] = 3;
+  status: string = 4;
+}

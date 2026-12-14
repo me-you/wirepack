@@ -1,0 +1,7 @@
+syntax = "proto3";
+message LatLng { double lat = 1; double lng = 2; }
+message Place {
+  string id = 1; string name = 2; double lat = 3; double lng = 4; string address = 5; string category = 6;
+  optional double rating = 7; int64 user_ratings_total = 8; bool open_now = 9; optional int32 price_level = 10; int64 distance_m = 11;
+}
+message PlaceSearch { string query = 1; LatLng center = 2; repeated Place results = 3; }

@@ -1,0 +1,10 @@
+syntax = "proto3";
+message User { string login = 1; string avatar_url = 2; }
+message Label { string name = 1; string color = 2; }
+message Comment { User author = 1; string body = 2; string created_at = 3; }
+message Issue { int64 number = 1; string title = 2; string state = 3; repeated Label labels = 4; User author = 5; repeated Comment comments = 6; }
+message Repo { string name = 1; int64 stars = 2; bool is_private = 3; repeated Issue issues = 4; }
+message RepoConn { int64 total_count = 1; repeated Repo nodes = 2; }
+message Org { string login = 1; string name = 2; RepoConn repositories = 3; }
+message Data { Org organization = 1; }
+message Query { Data data = 1; }

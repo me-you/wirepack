@@ -1,0 +1,25 @@
+// Schema inferred by `wirepack generate --infer`
+message Friends {
+  id: i64 = 1;
+  name: string = 2;
+  phone: string = 3;
+}
+message Result {
+  admin: bool = 1;
+  age: i64 = 2;
+  avatar: string = 3;
+  birthDate: string = 4;
+  company: string = 5;
+  email: string = 6;
+  field: string = 7;
+  friends: [Friends] = 8;
+  id: i64 = 9;
+  name: string = 10;
+  phone: string = 11;
+}
+message Root {
+  id: i64 = 1;
+  jsonrpc: string = 2;
+  result: [Result] = 3;
+  total: i64 = 4;
+}

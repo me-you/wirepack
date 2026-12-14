@@ -1,0 +1,68 @@
+[
+  {
+    "name": "ec_products",
+    "title": "E-commerce product list (200 items)",
+    "top": "ProductList"
+  },
+  {
+    "name": "access_logs",
+    "title": "Access logs (500 entries)",
+    "top": "LogBatch"
+  },
+  {
+    "name": "chat_messages",
+    "title": "Chat messages (200)",
+    "top": "MessagePage"
+  },
+  {
+    "name": "metrics",
+    "title": "Server time-series metrics (1,440 points)",
+    "top": "Series"
+  },
+  {
+    "name": "places",
+    "title": "Store search on a map (200 places)",
+    "top": "PlaceSearch"
+  },
+  {
+    "name": "events",
+    "title": "Events with different fields by type (300)",
+    "top": "EventBatch"
+  },
+  {
+    "name": "random_ids",
+    "title": "Random IDs and tokens (300, worst case)",
+    "top": "Tokens"
+  },
+  {
+    "name": "profile",
+    "title": "Small response (one profile)",
+    "top": "UserProfile"
+  },
+  {
+    "name": "music_tracks",
+    "title": "Music track list (100)",
+    "top": "TrackList"
+  },
+  {
+    "name": "news_articles",
+    "title": "Japanese news articles (100)",
+    "top": "ArticleList"
+  },
+  {
+    "name": "nested_graphql",
+    "title": "Deep nesting (GraphQL-like, 5 levels)",
+    "top": "Query"
+  },
+  {
+    "name": "stock_candles",
+    "title": "Stock candles (1,000 one-minute bars)",
+    "top": "Candles"
+  },
+  {
+    "name": "notifications",
+    "title": "Small notifications sent one by one (500)",
+    "top": "Notification",
+    "stream": true
+  }
+]

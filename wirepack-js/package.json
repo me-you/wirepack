@@ -1,0 +1,63 @@
+{
+  "name": "wirepack",
+  "version": "0.1.0",
+  "description": "WirePack: adaptive binary serialization for Web APIs. Schema optional, optimization automatic. Pure JavaScript, with an optional WebAssembly build.",
+  "keywords": [
+    "serialization",
+    "binary",
+    "columnar",
+    "messagepack",
+    "protobuf",
+    "wasm"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "author": "me-you <m.ueda@yous-f.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/me-you/wirepack.git",
+    "directory": "wirepack-js"
+  },
+  "homepage": "https://github.com/me-you/wirepack/tree/main/wirepack-js#readme",
+  "bugs": {
+    "url": "https://github.com/me-you/wirepack/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./wasm": {
+      "types": "./dist/wasm.d.ts",
+      "default": "./dist/wasm.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ja.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').copyFileSync('../wirepack-wasm/pkg/wirepack.wasm','dist/wirepack.wasm')\"",
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/bench.mjs",
+    "compare": "node bench/compare.mjs"
+  },
+  "devDependencies": {
+    "@msgpack/msgpack": "^3.1.3",
+    "@types/node": "^26.6.11",
+    "binaryen": "^132.0.0",
+    "cbor-x": "^1.6.9",
+    "msgpackr": "^2.1.4",
+    "protobufjs": "^8.8.1",
+    "typescript": "^5.9.3"
+  }
+}

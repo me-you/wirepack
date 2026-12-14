@@ -1,0 +1,93 @@
+syntax = "proto3";
+message Nodes {
+  int64 tick = 1;
+  int64 value = 2;
+}
+message PanningEnvelope {
+  int64 loop_end = 1;
+  int64 loop_start = 2;
+  repeated Nodes nodes = 3;
+  int64 release_node = 4;
+  int64 sustain_end = 5;
+  int64 sustain_start = 6;
+}
+message Instruments {
+  int64 default_filter_cutoff = 1;
+  bool default_filter_cutoff_enabled = 2;
+  int64 default_filter_mode = 3;
+  int64 default_filter_resonance = 4;
+  bool default_filter_resonance_enabled = 5;
+  int64 default_pan = 6;
+  int64 duplicate_check_type = 7;
+  int64 duplicate_note_action = 8;
+  int64 fadeout = 9;
+  int64 global_volume = 10;
+  int64 graph_insert = 11;
+  string legacy_filename = 12;
+  int64 midi_bank = 13;
+  int64 midi_channel = 14;
+  int64 midi_drum_set = 15;
+  int64 midi_program = 16;
+  string name = 17;
+  int64 new_note_action = 18;
+  optional string note_map = 19;
+  PanningEnvelope panning_envelope = 20;
+  PanningEnvelope pitch_envelope = 21;
+  int64 pitch_pan_center = 22;
+  int64 pitch_pan_separation = 23;
+  int64 pitch_to_tempo_lock = 24;
+  int64 random_cutoff_weight = 25;
+  int64 random_pan_weight = 26;
+  int64 random_resonance_weight = 27;
+  int64 random_volume_weight = 28;
+  optional string sample_map = 29;
+  optional string tuning = 30;
+  PanningEnvelope volume_envelope = 31;
+  int64 volume_ramp_down = 32;
+  int64 volume_ramp_up = 33;
+}
+message Data {
+  int64 channel = 1;
+  int64 fxcmd = 2;
+  int64 fxparam = 3;
+  int64 instr = 4;
+  int64 note = 5;
+  int64 row = 6;
+  int64 volcmd = 7;
+  int64 volval = 8;
+}
+message Patterns {
+  repeated Data data = 1;
+  string name = 2;
+  int64 rows = 3;
+  int64 rows_per_beat = 4;
+  int64 rows_per_measure = 5;
+}
+message Samples {
+  int64 c5_samplerate = 1;
+  int64 global_volume = 2;
+  string legacy_filename = 3;
+  int64 length = 4;
+  int64 loop_end = 5;
+  int64 loop_start = 6;
+  string name = 7;
+  int64 pan = 8;
+  int64 sustain_end = 9;
+  int64 sustain_start = 10;
+  int64 vibrato_depth = 11;
+  int64 vibrato_rate = 12;
+  int64 vibrato_sweep = 13;
+  int64 vibrato_type = 14;
+  int64 volume = 15;
+}
+message Root {
+  optional string graphstate = 1;
+  repeated Instruments instruments = 2;
+  optional string message = 3;
+  string name = 4;
+  optional string orderlist = 5;
+  repeated Patterns patterns = 6;
+  optional string pluginstate = 7;
+  repeated Samples samples = 8;
+  int64 version = 9;
+}

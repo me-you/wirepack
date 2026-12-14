@@ -1,0 +1,29 @@
+// Schema inferred by `wirepack generate --infer`
+message AssignedLabels {
+}
+message Jobs {
+  color: string = 1;
+  name: string = 2;
+  url: string = 3;
+}
+message PrimaryView {
+  name: string = 1;
+  url: string = 2;
+}
+message Root {
+  assignedLabels: [AssignedLabels] = 1;
+  description: string = 2;
+  jobs: [Jobs] = 3;
+  mode: string = 4;
+  nodeDescription: string = 5;
+  nodeName: string = 6;
+  numExecutors: i64 = 7;
+  overallLoad: AssignedLabels = 8;
+  primaryView: PrimaryView = 9;
+  quietingDown: bool = 10;
+  slaveAgentPort: i64 = 11;
+  unlabeledLoad: AssignedLabels = 12;
+  useCrumbs: bool = 13;
+  useSecurity: bool = 14;
+  views: [PrimaryView] = 15;
+}

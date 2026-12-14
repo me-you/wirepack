@@ -1,0 +1,56 @@
+[package]
+name = "wirepack"
+version = "0.1.0"
+authors = ["me-you <m.ueda@yous-f.com>"]
+edition = "2024"
+rust-version = "1.85"
+description = "WirePack: an adaptive binary serialization format for Web APIs. Schema optional, optimization automatic. Library and CLI."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["serialization", "binary", "columnar", "messagepack", "protobuf"]
+categories = ["encoding", "compression", "command-line-utilities"]
+repository = "https://github.com/me-you/wirepack"
+homepage = "https://github.com/me-you/wirepack"
+documentation = "https://docs.rs/wirepack"
+include = [
+    "src/**/*.rs",
+    "tests/**",
+    "examples/**",
+    "Cargo.toml",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "SPEC.md",
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+]
+
+[lib]
+name = "wirepack"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wirepack"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+# The `wirepack` command (compression libraries for `wirepack benchmark`).
+# Library users can turn it off: wirepack = { version = "0.1", default-features = false }
+cli = ["dep:flate2", "dep:brotli", "dep:zstd", "dep:rmp-serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+flate2 = { version = "1", optional = true }
+brotli = { version = "8", optional = true }
+zstd = { version = "0.13", optional = true }
+rmp-serde = { version = "1", optional = true }
+
+[dev-dependencies]
+prost = "0.13"
+
+[profile.release]
+lto = true
+codegen-units = 1

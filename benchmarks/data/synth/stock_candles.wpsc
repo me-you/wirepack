@@ -1,0 +1,2 @@
+message Candle { t: string = 1; o: f64 = 2; h: f64 = 3; l: f64 = 4; c: f64 = 5; v: i64 = 6; }
+message Candles { symbol: string = 1; interval: string = 2; currency: string = 3; candles: [Candle] = 4; }

@@ -1,0 +1,60 @@
+// Schema of a music API (the same structure as the benchmark data)
+// Syntax: field_name: type = field_number;
+//   types: bool i32 i64 u32 u64 f64 string, or a message name
+//   T? = optional (nullable), [T] = list
+// Never change or reuse a field number. Adding and removing fields is always safe.
+
+message Album {
+  id: i64 = 1;
+  name: string = 2;
+}
+
+message Track {
+  id: i64 = 1;
+  title: string = 2;
+  artist: string = 3;
+  album: Album? = 4;
+  duration_ms: i64 = 5;
+  play_count: i64 = 6;
+  is_liked: bool = 7;
+  is_explicit: bool = 8;
+  genre: string = 9;
+  tags: [string] = 10;
+  created_at: i64 = 11;
+  updated_at: string = 12;   // ISO 8601 timestamps are stored as integers automatically
+  rating: f64 = 13;
+  thumbnail_url: string = 14;
+  preview_url: string? = 15;
+}
+
+message TrackList {
+  total: i64 = 1;
+  page: i32 = 2;
+  has_next: bool = 3;
+  items: [Track] = 4;
+}
+
+message Settings {
+  theme: string = 1;
+  lang: string = 2;
+  push_enabled: bool = 3;
+}
+
+message UserProfile {
+  id: i64 = 1;
+  name: string = 2;
+  email: string = 3;
+  bio: string = 4;
+  follower_count: i64 = 5;
+  following_count: i64 = 6;
+  created_at: string = 7;
+  settings: Settings? = 8;
+}
+
+// A recursive structure (a tree of comments)
+message Comment {
+  id: i64 = 1;
+  body: string = 2;
+  parent: Comment? = 3;
+  replies: [Comment] = 4;
+}

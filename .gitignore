@@ -1,0 +1,15 @@
+.DS_Store
+target/
+node_modules/
+dist/
+pkg/
+build/
+.gradle/
+.build/
+.swiftpm/
+.dart_tool/
+benchmarks/data/real/
+test-logs/
+# Credentials for publishing (keep them in ~/.gradle/gradle.properties)
+wirepack-kotlin/gradle.properties
+*.gpg

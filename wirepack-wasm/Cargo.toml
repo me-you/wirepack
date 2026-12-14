@@ -1,0 +1,23 @@
+[package]
+name = "wirepack-wasm"
+version = "0.1.0"
+authors = ["me-you <m.ueda@yous-f.com>"]
+edition = "2024"
+rust-version = "1.85"
+description = "WebAssembly build of WirePack, shipped in the npm package `wirepack` (wirepack/wasm)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/me-you/wirepack"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wirepack = { path = "../wirepack", default-features = false }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

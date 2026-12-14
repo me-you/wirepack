@@ -1,0 +1,9 @@
+message Event {
+  type: string = 1; ts: string = 2; session: string = 3;
+  url: string? = 4; referrer: string? = 5; duration_ms: i64? = 6;
+  element: string? = 7; x: i32? = 8; y: i32? = 9;
+  order_id: string? = 10; amount: i64? = 11; currency: string? = 12; items: i32? = 13;
+  method: string? = 14; campaign: string? = 15;
+  message: string? = 16; code: i32? = 17;
+}
+message EventBatch { app: string = 1; events: [Event] = 2; }

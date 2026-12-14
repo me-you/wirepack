@@ -1,0 +1,93 @@
+// Schema inferred by `wirepack generate --infer`
+message Nodes {
+  tick: i64 = 1;
+  value: i64 = 2;
+}
+message PanningEnvelope {
+  loop_end: i64 = 1;
+  loop_start: i64 = 2;
+  nodes: [Nodes] = 3;
+  release_node: i64 = 4;
+  sustain_end: i64 = 5;
+  sustain_start: i64 = 6;
+}
+message Instruments {
+  default_filter_cutoff: i64 = 1;
+  default_filter_cutoff_enabled: bool = 2;
+  default_filter_mode: i64 = 3;
+  default_filter_resonance: i64 = 4;
+  default_filter_resonance_enabled: bool = 5;
+  default_pan: i64 = 6;
+  duplicate_check_type: i64 = 7;
+  duplicate_note_action: i64 = 8;
+  fadeout: i64 = 9;
+  global_volume: i64 = 10;
+  graph_insert: i64 = 11;
+  legacy_filename: string = 12;
+  midi_bank: i64 = 13;
+  midi_channel: i64 = 14;
+  midi_drum_set: i64 = 15;
+  midi_program: i64 = 16;
+  name: string = 17;
+  new_note_action: i64 = 18;
+  note_map: string? = 19;
+  panning_envelope: PanningEnvelope = 20;
+  pitch_envelope: PanningEnvelope = 21;
+  pitch_pan_center: i64 = 22;
+  pitch_pan_separation: i64 = 23;
+  pitch_to_tempo_lock: i64 = 24;
+  random_cutoff_weight: i64 = 25;
+  random_pan_weight: i64 = 26;
+  random_resonance_weight: i64 = 27;
+  random_volume_weight: i64 = 28;
+  sample_map: string? = 29;
+  tuning: string? = 30;
+  volume_envelope: PanningEnvelope = 31;
+  volume_ramp_down: i64 = 32;
+  volume_ramp_up: i64 = 33;
+}
+message Data {
+  channel: i64 = 1;
+  fxcmd: i64 = 2;
+  fxparam: i64 = 3;
+  instr: i64 = 4;
+  note: i64 = 5;
+  row: i64 = 6;
+  volcmd: i64 = 7;
+  volval: i64 = 8;
+}
+message Patterns {
+  data: [Data]? = 1;
+  name: string = 2;
+  rows: i64 = 3;
+  rows_per_beat: i64 = 4;
+  rows_per_measure: i64 = 5;
+}
+message Samples {
+  c5_samplerate: i64 = 1;
+  global_volume: i64 = 2;
+  legacy_filename: string = 3;
+  length: i64 = 4;
+  loop_end: i64 = 5;
+  loop_start: i64 = 6;
+  name: string = 7;
+  pan: i64 = 8;
+  sustain_end: i64 = 9;
+  sustain_start: i64 = 10;
+  vibrato_depth: i64 = 11;
+  vibrato_rate: i64 = 12;
+  vibrato_sweep: i64 = 13;
+  vibrato_type: i64 = 14;
+  volume: i64 = 15;
+}
+message Root {
+  graphstate: string? = 1;
+  instruments: [Instruments] = 2;
+  message: string? = 3;
+  name: string = 4;
+  orderlist: string? = 5;
+  patterns: [Patterns] = 6;
+  pluginstate: string? = 7;
+  samples: [Samples] = 8;
+  version: i64 = 9;
+}

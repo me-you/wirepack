@@ -1,0 +1,31 @@
+// Schema inferred by `wirepack generate --infer`
+message Authors {
+  ids: [string] = 1;
+  name: string = 2;
+}
+message Items {
+  authors: [Authors] = 1;
+  doi: string = 2;
+  doiUrl: string = 3;
+  entities: [string] = 4;
+  fieldsOfStudy: [string] = 5;
+  id: string = 6;
+  inCitations: [string] = 7;
+  journalName: string = 8;
+  journalPages: string = 9;
+  journalVolume: string = 10;
+  magId: string = 11;
+  outCitations: [string] = 12;
+  paperAbstract: string = 13;
+  pdfUrls: [string] = 14;
+  pmid: string = 15;
+  s2PdfUrl: string = 16;
+  s2Url: string = 17;
+  sources: [string] = 18;
+  title: string = 19;
+  venue: string = 20;
+  year: i64? = 21;
+}
+message Root {
+  items: [Items] = 1;
+}

@@ -1,0 +1,7 @@
+message User { id: string = 1; name: string = 2; avatar_url: string = 3; }
+message Reaction { emoji: string = 1; count: i32 = 2; }
+message ChatMessage {
+  id: string = 1; channel_id: string = 2; author: User = 3; content: string = 4; timestamp: string = 5;
+  edited_at: string? = 6; reactions: [Reaction] = 7; reply_to: string? = 8;
+}
+message MessagePage { channel_id: string = 1; has_more: bool = 2; messages: [ChatMessage] = 3; }

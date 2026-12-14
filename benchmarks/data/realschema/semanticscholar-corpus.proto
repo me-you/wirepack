@@ -1,0 +1,31 @@
+syntax = "proto3";
+message Authors {
+  repeated string ids = 1;
+  string name = 2;
+}
+message Items {
+  repeated Authors authors = 1;
+  string doi = 2;
+  string doiUrl = 3;
+  repeated string entities = 4;
+  repeated string fieldsOfStudy = 5;
+  string id = 6;
+  repeated string inCitations = 7;
+  string journalName = 8;
+  string journalPages = 9;
+  string journalVolume = 10;
+  string magId = 11;
+  repeated string outCitations = 12;
+  string paperAbstract = 13;
+  repeated string pdfUrls = 14;
+  string pmid = 15;
+  string s2PdfUrl = 16;
+  string s2Url = 17;
+  repeated string sources = 18;
+  string title = 19;
+  string venue = 20;
+  optional int64 year = 21;
+}
+message Root {
+  repeated Items items = 1;
+}

@@ -1,0 +1,180 @@
+syntax = "proto3";
+message Actor {
+  string avatar_url = 1;
+  string gravatar_id = 2;
+  int64 id = 3;
+  string login = 4;
+  string url = 5;
+}
+message Author {
+  string email = 1;
+  string name = 2;
+}
+message Commits {
+  Author author = 1;
+  bool distinct = 2;
+  string message = 3;
+  string sha = 4;
+  string url = 5;
+}
+message Owner {
+  string avatar_url = 1;
+  string events_url = 2;
+  string followers_url = 3;
+  string following_url = 4;
+  string gists_url = 5;
+  string gravatar_id = 6;
+  int64 id = 7;
+  string login = 8;
+  string organizations_url = 9;
+  string received_events_url = 10;
+  string repos_url = 11;
+  string starred_url = 12;
+  string subscriptions_url = 13;
+  string type = 14;
+  string url = 15;
+}
+message Forkee {
+  string archive_url = 1;
+  string assignees_url = 2;
+  string blobs_url = 3;
+  string branches_url = 4;
+  string clone_url = 5;
+  string collaborators_url = 6;
+  string comments_url = 7;
+  string commits_url = 8;
+  string compare_url = 9;
+  string contents_url = 10;
+  string contributors_url = 11;
+  string created_at = 12;
+  string description = 13;
+  string downloads_url = 14;
+  string events_url = 15;
+  bool fork = 16;
+  int64 forks = 17;
+  int64 forks_count = 18;
+  string forks_url = 19;
+  string full_name = 20;
+  string git_commits_url = 21;
+  string git_refs_url = 22;
+  string git_tags_url = 23;
+  string git_url = 24;
+  bool has_downloads = 25;
+  bool has_issues = 26;
+  bool has_wiki = 27;
+  optional string homepage = 28;
+  string hooks_url = 29;
+  string html_url = 30;
+  int64 id = 31;
+  string issue_comment_url = 32;
+  string issue_events_url = 33;
+  string issues_url = 34;
+  string keys_url = 35;
+  string labels_url = 36;
+  string language = 37;
+  string languages_url = 38;
+  string merges_url = 39;
+  string milestones_url = 40;
+  optional string mirror_url = 41;
+  string name = 42;
+  string notifications_url = 43;
+  int64 open_issues = 44;
+  int64 open_issues_count = 45;
+  Owner owner = 46;
+  bool private = 47;
+  bool public = 48;
+  string pulls_url = 49;
+  string pushed_at = 50;
+  int64 size = 51;
+  string ssh_url = 52;
+  string stargazers_url = 53;
+  string statuses_url = 54;
+  string subscribers_url = 55;
+  string subscription_url = 56;
+  string svn_url = 57;
+  string tags_url = 58;
+  string teams_url = 59;
+  string trees_url = 60;
+  string updated_at = 61;
+  string url = 62;
+  int64 watchers = 63;
+  int64 watchers_count = 64;
+}
+message Comment {
+  string body = 1;
+  string created_at = 2;
+  int64 id = 3;
+  string issue_url = 4;
+  string updated_at = 5;
+  string url = 6;
+  Owner user = 7;
+}
+message PullRequest {
+  optional string diff_url = 1;
+  optional string html_url = 2;
+  optional string patch_url = 3;
+}
+message Issue {
+  Owner assignee = 1;
+  string body = 2;
+  optional string closed_at = 3;
+  int64 comments = 4;
+  string comments_url = 5;
+  string created_at = 6;
+  string events_url = 7;
+  string html_url = 8;
+  int64 id = 9;
+  repeated string labels = 10;
+  string labels_url = 11;
+  optional string milestone = 12;
+  int64 number = 13;
+  PullRequest pull_request = 14;
+  string state = 15;
+  string title = 16;
+  string updated_at = 17;
+  string url = 18;
+  Owner user = 19;
+}
+message Pages {
+  string action = 1;
+  string html_url = 2;
+  string page_name = 3;
+  string sha = 4;
+  optional string summary = 5;
+  string title = 6;
+}
+message Payload {
+  optional string before = 1;
+  repeated Commits commits = 2;
+  optional int64 distinct_size = 3;
+  optional string head = 4;
+  optional int64 push_id = 5;
+  optional string ref = 6;
+  optional int64 size = 7;
+  optional string description = 8;
+  optional string master_branch = 9;
+  optional string ref_type = 10;
+  Forkee forkee = 11;
+  optional string action = 12;
+  Comment comment = 13;
+  Issue issue = 14;
+  repeated Pages pages = 15;
+}
+message Repo {
+  int64 id = 1;
+  string name = 2;
+  string url = 3;
+}
+message Items {
+  Actor actor = 1;
+  string created_at = 2;
+  string id = 3;
+  Payload payload = 4;
+  bool public = 5;
+  Repo repo = 6;
+  string type = 7;
+  Actor org = 8;
+}
+message Root {
+  repeated Items items = 1;
+}

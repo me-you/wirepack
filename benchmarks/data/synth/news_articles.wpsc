@@ -1,0 +1,6 @@
+message Author { id: i64 = 1; name: string = 2; }
+message Article {
+  id: i64 = 1; title: string = 2; summary: string = 3; category: string = 4; tags: [string] = 5; author: Author = 6;
+  published_at: string = 7; view_count: i64 = 8; comment_count: i64 = 9; is_premium: bool = 10; thumbnail_url: string = 11;
+}
+message ArticleList { section: string = 1; articles: [Article] = 2; }

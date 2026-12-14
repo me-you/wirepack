@@ -1,0 +1,13 @@
+syntax = "proto3";
+message Album { int64 id = 1; string name = 2; }
+message Track {
+  int64 id = 1; string title = 2; string artist = 3; Album album = 4; int64 duration_ms = 5; int64 play_count = 6;
+  bool is_liked = 7; bool is_explicit = 8; string genre = 9; repeated string tags = 10; int64 created_at = 11;
+  string updated_at = 12; double rating = 13; string thumbnail_url = 14; optional string preview_url = 15;
+}
+message TrackList { int64 total = 1; int32 page = 2; bool has_next = 3; repeated Track items = 4; }
+message Settings { string theme = 1; string lang = 2; bool push_enabled = 3; }
+message UserProfile {
+  int64 id = 1; string name = 2; string email = 3; string bio = 4; int64 follower_count = 5;
+  int64 following_count = 6; string created_at = 7; Settings settings = 8;
+}

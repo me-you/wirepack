@@ -1,0 +1,6 @@
+message LatLng { lat: f64 = 1; lng: f64 = 2; }
+message Place {
+  id: string = 1; name: string = 2; lat: f64 = 3; lng: f64 = 4; address: string = 5; category: string = 6;
+  rating: f64? = 7; user_ratings_total: i64 = 8; open_now: bool = 9; price_level: i32? = 10; distance_m: i64 = 11;
+}
+message PlaceSearch { query: string = 1; center: LatLng = 2; results: [Place] = 3; }

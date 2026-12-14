@@ -1,0 +1,7 @@
+message Seller { id: i64 = 1; name: string = 2; }
+message Product {
+  id: i64 = 1; sku: string = 2; name: string = 3; price: i64 = 4; sale_price: i64? = 5; category: string = 6;
+  tags: [string] = 7; in_stock: bool = 8; stock: i64 = 9; rating: f64 = 10; review_count: i64 = 11;
+  image_url: string = 12; created_at: string = 13; seller: Seller = 14;
+}
+message ProductList { total: i64 = 1; page: i32 = 2; per_page: i32 = 3; items: [Product] = 4; }

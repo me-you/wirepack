@@ -1,0 +1,8 @@
+syntax = "proto3";
+message User { string id = 1; string name = 2; string avatar_url = 3; }
+message Reaction { string emoji = 1; int32 count = 2; }
+message ChatMessage {
+  string id = 1; string channel_id = 2; User author = 3; string content = 4; string timestamp = 5;
+  optional string edited_at = 6; repeated Reaction reactions = 7; optional string reply_to = 8;
+}
+message MessagePage { string channel_id = 1; bool has_more = 2; repeated ChatMessage messages = 3; }

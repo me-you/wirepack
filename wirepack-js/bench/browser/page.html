@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<script src="/protobuf.min.js"></script>
+<script type="module">
+import { decode, loadSchema } from "/dist/index.js";
+import { decode as mpDecode } from "/msgpack/index.mjs";
+const schemas = new Map();
+function decoderFor(k) {
+  if (k.dec === "json") return null;
+  if (k.dec === "msgpack") return (b) => mpDecode(b);
+  if (k.dec === "wirepack") return (b) => decode(b);
+  if (k.dec === "wirepack-s") {
+    const key = "s:" + k.set;
+    if (!schemas.has(key)) schemas.set(key, loadSchema(k.wpsc)[k.top]);
+    const S = schemas.get(key);
+    return (b) => S.decode(b);
+  }
+  if (k.dec === "proto") {
+    const key = "p:" + k.set;
+    if (!schemas.has(key)) schemas.set(key, protobuf.parse(k.proto, { keepCase: true }).root.lookupType(k.top));
+    const P = schemas.get(key);
+    return (b) => P.decode(b);
+  }
+}
+const median = (xs) => xs.slice().sort((a, b) => a - b)[xs.length >> 1];
+window.bench = async (k, runs) => {
+  const dec = decoderFor(k);
+  const totals = [];
+  let last;
+  for (let i = 0; i < runs + 1; i++) {
+    const t0 = performance.now();
+    const r = await fetch(k.url, { cache: "no-store" });
+    let v;
+    if (dec) {
+      last = new Uint8Array(await r.arrayBuffer());
+      v = dec(last);
+    } else {
+      last = await r.text();
+      v = JSON.parse(last);
+    }
+    if (i > 0) totals.push(performance.now() - t0); // discard the first run
+    if (!v) throw new Error("decode failed");
+  }
+  // decoding only (from data already fetched; for JSON, JSON.parse from a string)
+  const f = dec ? () => dec(last) : () => JSON.parse(last);
+  let iters = 1, el = 0;
+  for (;;) {
+    const t = performance.now();
+    for (let i = 0; i < iters; i++) f();
+    el = performance.now() - t;
+    if (el > 30 || iters > 4096) break;
+    iters *= 2;
+  }
+  const ds = [];
+  for (let j = 0; j < 5; j++) {
+    const t = performance.now();
+    for (let i = 0; i < iters; i++) f();
+    ds.push((performance.now() - t) / iters);
+  }
+  return { total: median(totals), decode: median(ds) };
+};
+window.ready = true;
+</script>

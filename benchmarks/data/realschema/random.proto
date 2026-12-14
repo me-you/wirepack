@@ -1,0 +1,25 @@
+syntax = "proto3";
+message Friends {
+  int64 id = 1;
+  string name = 2;
+  string phone = 3;
+}
+message Result {
+  bool admin = 1;
+  int64 age = 2;
+  string avatar = 3;
+  string birthDate = 4;
+  string company = 5;
+  string email = 6;
+  string field = 7;
+  repeated Friends friends = 8;
+  int64 id = 9;
+  string name = 10;
+  string phone = 11;
+}
+message Root {
+  int64 id = 1;
+  string jsonrpc = 2;
+  repeated Result result = 3;
+  int64 total = 4;
+}

@@ -1,0 +1,192 @@
+// Schema inferred by `wirepack generate --infer`
+message SearchMetadata {
+  completed_in: f64 = 1;
+  count: i64 = 2;
+  max_id: i64 = 3;
+  max_id_str: string = 4;
+  next_results: string = 5;
+  query: string = 6;
+  refresh_url: string = 7;
+  since_id: i64 = 8;
+  since_id_str: string = 9;
+}
+message Hashtags {
+  indices: [i64] = 1;
+  text: string = 2;
+}
+message Urls {
+  display_url: string = 1;
+  expanded_url: string = 2;
+  indices: [i64] = 3;
+  url: string = 4;
+}
+message UserMentions {
+  id: i64 = 1;
+  id_str: string = 2;
+  indices: [i64] = 3;
+  name: string = 4;
+  screen_name: string = 5;
+}
+message Large {
+  h: i64 = 1;
+  resize: string = 2;
+  w: i64 = 3;
+}
+message Sizes {
+  large: Large = 1;
+  medium: Large = 2;
+  small: Large = 3;
+  thumb: Large = 4;
+}
+message Media {
+  display_url: string = 1;
+  expanded_url: string = 2;
+  id: i64 = 3;
+  id_str: string = 4;
+  indices: [i64] = 5;
+  media_url: string = 6;
+  media_url_https: string = 7;
+  sizes: Sizes = 8;
+  source_status_id: i64? = 9;
+  source_status_id_str: string? = 10;
+  type: string = 11;
+  url: string = 12;
+}
+message Entities {
+  hashtags: [Hashtags] = 1;
+  symbols: [string] = 2;
+  urls: [Urls] = 3;
+  user_mentions: [UserMentions] = 4;
+  media: [Media]? = 5;
+}
+message Metadata {
+  iso_language_code: string = 1;
+  result_type: string = 2;
+}
+message Description {
+  urls: [Urls] = 1;
+}
+message Entities2 {
+  description: Description = 1;
+  url: Description? = 2;
+}
+message User {
+  contributors_enabled: bool = 1;
+  created_at: string = 2;
+  default_profile: bool = 3;
+  default_profile_image: bool = 4;
+  description: string = 5;
+  entities: Entities2 = 6;
+  favourites_count: i64 = 7;
+  follow_request_sent: bool = 8;
+  followers_count: i64 = 9;
+  following: bool = 10;
+  friends_count: i64 = 11;
+  geo_enabled: bool = 12;
+  id: i64 = 13;
+  id_str: string = 14;
+  is_translation_enabled: bool = 15;
+  is_translator: bool = 16;
+  lang: string = 17;
+  listed_count: i64 = 18;
+  location: string = 19;
+  name: string = 20;
+  notifications: bool = 21;
+  profile_background_color: string = 22;
+  profile_background_image_url: string = 23;
+  profile_background_image_url_https: string = 24;
+  profile_background_tile: bool = 25;
+  profile_banner_url: string? = 26;
+  profile_image_url: string = 27;
+  profile_image_url_https: string = 28;
+  profile_link_color: string = 29;
+  profile_sidebar_border_color: string = 30;
+  profile_sidebar_fill_color: string = 31;
+  profile_text_color: string = 32;
+  profile_use_background_image: bool = 33;
+  protected: bool = 34;
+  screen_name: string = 35;
+  statuses_count: i64 = 36;
+  time_zone: string? = 37;
+  url: string? = 38;
+  utc_offset: i64? = 39;
+  verified: bool = 40;
+}
+message Media2 {
+  display_url: string = 1;
+  expanded_url: string = 2;
+  id: i64 = 3;
+  id_str: string = 4;
+  indices: [i64] = 5;
+  media_url: string = 6;
+  media_url_https: string = 7;
+  sizes: Sizes = 8;
+  type: string = 9;
+  url: string = 10;
+  source_status_id: i64? = 11;
+  source_status_id_str: string? = 12;
+}
+message Entities3 {
+  hashtags: [Hashtags] = 1;
+  media: [Media2]? = 2;
+  symbols: [string] = 3;
+  urls: [Urls] = 4;
+  user_mentions: [UserMentions] = 5;
+}
+message RetweetedStatus {
+  contributors: string? = 1;
+  coordinates: string? = 2;
+  created_at: string = 3;
+  entities: Entities3 = 4;
+  favorite_count: i64 = 5;
+  favorited: bool = 6;
+  geo: string? = 7;
+  id: i64 = 8;
+  id_str: string = 9;
+  in_reply_to_screen_name: string? = 10;
+  in_reply_to_status_id: i64? = 11;
+  in_reply_to_status_id_str: string? = 12;
+  in_reply_to_user_id: i64? = 13;
+  in_reply_to_user_id_str: string? = 14;
+  lang: string = 15;
+  metadata: Metadata = 16;
+  place: string? = 17;
+  possibly_sensitive: bool? = 18;
+  retweet_count: i64 = 19;
+  retweeted: bool = 20;
+  source: string = 21;
+  text: string = 22;
+  truncated: bool = 23;
+  user: User = 24;
+}
+message Statuses {
+  contributors: string? = 1;
+  coordinates: string? = 2;
+  created_at: string = 3;
+  entities: Entities = 4;
+  favorite_count: i64 = 5;
+  favorited: bool = 6;
+  geo: string? = 7;
+  id: i64 = 8;
+  id_str: string = 9;
+  in_reply_to_screen_name: string? = 10;
+  in_reply_to_status_id: i64? = 11;
+  in_reply_to_status_id_str: string? = 12;
+  in_reply_to_user_id: i64? = 13;
+  in_reply_to_user_id_str: string? = 14;
+  lang: string = 15;
+  metadata: Metadata = 16;
+  place: string? = 17;
+  retweet_count: i64 = 18;
+  retweeted: bool = 19;
+  source: string = 20;
+  text: string = 21;
+  truncated: bool = 22;
+  user: User = 23;
+  possibly_sensitive: bool? = 24;
+  retweeted_status: RetweetedStatus? = 25;
+}
+message Root {
+  search_metadata: SearchMetadata = 1;
+  statuses: [Statuses] = 2;
+}

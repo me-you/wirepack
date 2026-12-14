@@ -1,0 +1,180 @@
+// Schema inferred by `wirepack generate --infer`
+message Actor {
+  avatar_url: string = 1;
+  gravatar_id: string = 2;
+  id: i64 = 3;
+  login: string = 4;
+  url: string = 5;
+}
+message Author {
+  email: string = 1;
+  name: string = 2;
+}
+message Commits {
+  author: Author = 1;
+  distinct: bool = 2;
+  message: string = 3;
+  sha: string = 4;
+  url: string = 5;
+}
+message Owner {
+  avatar_url: string = 1;
+  events_url: string = 2;
+  followers_url: string = 3;
+  following_url: string = 4;
+  gists_url: string = 5;
+  gravatar_id: string = 6;
+  id: i64 = 7;
+  login: string = 8;
+  organizations_url: string = 9;
+  received_events_url: string = 10;
+  repos_url: string = 11;
+  starred_url: string = 12;
+  subscriptions_url: string = 13;
+  type: string = 14;
+  url: string = 15;
+}
+message Forkee {
+  archive_url: string = 1;
+  assignees_url: string = 2;
+  blobs_url: string = 3;
+  branches_url: string = 4;
+  clone_url: string = 5;
+  collaborators_url: string = 6;
+  comments_url: string = 7;
+  commits_url: string = 8;
+  compare_url: string = 9;
+  contents_url: string = 10;
+  contributors_url: string = 11;
+  created_at: string = 12;
+  description: string = 13;
+  downloads_url: string = 14;
+  events_url: string = 15;
+  fork: bool = 16;
+  forks: i64 = 17;
+  forks_count: i64 = 18;
+  forks_url: string = 19;
+  full_name: string = 20;
+  git_commits_url: string = 21;
+  git_refs_url: string = 22;
+  git_tags_url: string = 23;
+  git_url: string = 24;
+  has_downloads: bool = 25;
+  has_issues: bool = 26;
+  has_wiki: bool = 27;
+  homepage: string? = 28;
+  hooks_url: string = 29;
+  html_url: string = 30;
+  id: i64 = 31;
+  issue_comment_url: string = 32;
+  issue_events_url: string = 33;
+  issues_url: string = 34;
+  keys_url: string = 35;
+  labels_url: string = 36;
+  language: string = 37;
+  languages_url: string = 38;
+  merges_url: string = 39;
+  milestones_url: string = 40;
+  mirror_url: string? = 41;
+  name: string = 42;
+  notifications_url: string = 43;
+  open_issues: i64 = 44;
+  open_issues_count: i64 = 45;
+  owner: Owner = 46;
+  private: bool = 47;
+  public: bool = 48;
+  pulls_url: string = 49;
+  pushed_at: string = 50;
+  size: i64 = 51;
+  ssh_url: string = 52;
+  stargazers_url: string = 53;
+  statuses_url: string = 54;
+  subscribers_url: string = 55;
+  subscription_url: string = 56;
+  svn_url: string = 57;
+  tags_url: string = 58;
+  teams_url: string = 59;
+  trees_url: string = 60;
+  updated_at: string = 61;
+  url: string = 62;
+  watchers: i64 = 63;
+  watchers_count: i64 = 64;
+}
+message Comment {
+  body: string = 1;
+  created_at: string = 2;
+  id: i64 = 3;
+  issue_url: string = 4;
+  updated_at: string = 5;
+  url: string = 6;
+  user: Owner = 7;
+}
+message PullRequest {
+  diff_url: string? = 1;
+  html_url: string? = 2;
+  patch_url: string? = 3;
+}
+message Issue {
+  assignee: Owner? = 1;
+  body: string = 2;
+  closed_at: string? = 3;
+  comments: i64 = 4;
+  comments_url: string = 5;
+  created_at: string = 6;
+  events_url: string = 7;
+  html_url: string = 8;
+  id: i64 = 9;
+  labels: [string] = 10;
+  labels_url: string = 11;
+  milestone: string? = 12;
+  number: i64 = 13;
+  pull_request: PullRequest = 14;
+  state: string = 15;
+  title: string = 16;
+  updated_at: string = 17;
+  url: string = 18;
+  user: Owner = 19;
+}
+message Pages {
+  action: string = 1;
+  html_url: string = 2;
+  page_name: string = 3;
+  sha: string = 4;
+  summary: string? = 5;
+  title: string = 6;
+}
+message Payload {
+  before: string? = 1;
+  commits: [Commits]? = 2;
+  distinct_size: i64? = 3;
+  head: string? = 4;
+  push_id: i64? = 5;
+  ref: string? = 6;
+  size: i64? = 7;
+  description: string? = 8;
+  master_branch: string? = 9;
+  ref_type: string? = 10;
+  forkee: Forkee? = 11;
+  action: string? = 12;
+  comment: Comment? = 13;
+  issue: Issue? = 14;
+  pages: [Pages]? = 15;
+}
+message Repo {
+  id: i64 = 1;
+  name: string = 2;
+  url: string = 3;
+}
+message Items {
+  actor: Actor = 1;
+  created_at: string = 2;
+  id: string = 3;
+  payload: Payload = 4;
+  public: bool = 5;
+  repo: Repo = 6;
+  type: string = 7;
+  org: Actor? = 8;
+}
+message Root {
+  items: [Items] = 1;
+}

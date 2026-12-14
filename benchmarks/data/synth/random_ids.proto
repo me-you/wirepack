@@ -1,0 +1,3 @@
+syntax = "proto3";
+message Row { string id = 1; string parent_id = 2; string token = 3; string sha1 = 4; int64 nonce = 5; }
+message Tokens { repeated Row rows = 1; }

@@ -1,0 +1,119 @@
+// Schema inferred by `wirepack generate --infer`
+message Animations {
+  fps: i64 = 1;
+  name: string = 2;
+  tracks: [string] = 3;
+}
+message Keys {
+  pos: [f64] = 1;
+  rot: [f64] = 2;
+  scl: [f64] = 3;
+  time: f64 = 4;
+}
+message Hierarchy {
+  keys: [Keys] = 1;
+  parent: i64 = 2;
+}
+message Animations2 {
+  fps: i64 = 1;
+  hierarchy: [Hierarchy] = 2;
+  length: f64 = 3;
+  name: string = 4;
+}
+message Bones {
+  name: string = 1;
+  parent: i64 = 2;
+  pos: [f64] = 3;
+  rotq: [f64] = 4;
+  scl: [i64] = 5;
+}
+message Metadata {
+  bones: i64 = 1;
+  faces: i64 = 2;
+  generator: string = 3;
+  normals: i64 = 4;
+  uvs: i64 = 5;
+  version: i64 = 6;
+  vertices: i64 = 7;
+}
+message Data {
+  animations: [Animations2] = 1;
+  bones: [Bones] = 2;
+  faces: [i64] = 3;
+  influencesPerVertex: i64 = 4;
+  metadata: Metadata = 5;
+  name: string = 6;
+  normals: [f64] = 7;
+  skinIndices: [i64] = 8;
+  skinWeights: [f64] = 9;
+  uvs: [[f64]] = 10;
+  vertices: [f64] = 11;
+}
+message Geometries {
+  data: Data = 1;
+  type: string = 2;
+  uuid: string = 3;
+}
+message Images {
+  name: string = 1;
+  url: string = 2;
+  uuid: string = 3;
+}
+message Materials {
+  blending: string = 1;
+  color: i64 = 2;
+  depthTest: bool = 3;
+  depthWrite: bool = 4;
+  emissive: i64 = 5;
+  map: string = 6;
+  name: string = 7;
+  shininess: i64 = 8;
+  specular: i64 = 9;
+  transparent: bool = 10;
+  type: string = 11;
+  uuid: string = 12;
+  vertexColors: i64 = 13;
+}
+message Metadata2 {
+  generator: string = 1;
+  sourceFile: string = 2;
+  type: string = 3;
+  version: f64 = 4;
+}
+message Children {
+  castShadow: bool = 1;
+  geometry: string = 2;
+  material: string = 3;
+  matrix: [i64] = 4;
+  name: string = 5;
+  receiveShadow: bool = 6;
+  type: string = 7;
+  uuid: string = 8;
+  visible: bool = 9;
+}
+message Object {
+  children: [Children] = 1;
+  matrix: [i64] = 2;
+  type: string = 3;
+  uuid: string = 4;
+}
+message Textures {
+  anisotropy: i64 = 1;
+  image: string = 2;
+  magFilter: i64 = 3;
+  mapping: i64 = 4;
+  minFilter: i64 = 5;
+  name: string = 6;
+  repeat: [i64] = 7;
+  uuid: string = 8;
+  wrap: [i64] = 9;
+}
+message Root {
+  animations: [Animations] = 1;
+  geometries: [Geometries] = 2;
+  images: [Images] = 3;
+  materials: [Materials] = 4;
+  metadata: Metadata2 = 5;
+  object: Object = 6;
+  textures: [Textures] = 7;
+}

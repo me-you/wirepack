@@ -1,0 +1,3 @@
+syntax = "proto3";
+message Actor { int64 id = 1; string name = 2; }
+message Notification { int64 id = 1; string type = 2; Actor actor = 3; optional string text = 4; string target_url = 5; string created_at = 6; bool read = 7; }

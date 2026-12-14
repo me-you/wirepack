@@ -1,0 +1,10 @@
+syntax = "proto3";
+message Event {
+  string type = 1; string ts = 2; string session = 3;
+  optional string url = 4; optional string referrer = 5; optional int64 duration_ms = 6;
+  optional string element = 7; optional int32 x = 8; optional int32 y = 9;
+  optional string order_id = 10; optional int64 amount = 11; optional string currency = 12; optional int32 items = 13;
+  optional string method = 14; optional string campaign = 15;
+  optional string message = 16; optional int32 code = 17;
+}
+message EventBatch { string app = 1; repeated Event events = 2; }

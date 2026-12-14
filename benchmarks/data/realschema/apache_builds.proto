@@ -1,0 +1,29 @@
+syntax = "proto3";
+message AssignedLabels {
+}
+message Jobs {
+  string color = 1;
+  string name = 2;
+  string url = 3;
+}
+message PrimaryView {
+  string name = 1;
+  string url = 2;
+}
+message Root {
+  repeated AssignedLabels assignedLabels = 1;
+  string description = 2;
+  repeated Jobs jobs = 3;
+  string mode = 4;
+  string nodeDescription = 5;
+  string nodeName = 6;
+  int64 numExecutors = 7;
+  AssignedLabels overallLoad = 8;
+  PrimaryView primaryView = 9;
+  bool quietingDown = 10;
+  int64 slaveAgentPort = 11;
+  AssignedLabels unlabeledLoad = 12;
+  bool useCrumbs = 13;
+  bool useSecurity = 14;
+  repeated PrimaryView views = 15;
+}

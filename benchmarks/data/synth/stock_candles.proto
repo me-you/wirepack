@@ -1,0 +1,3 @@
+syntax = "proto3";
+message Candle { string t = 1; double o = 2; double h = 3; double l = 4; double c = 5; int64 v = 6; }
+message Candles { string symbol = 1; string interval = 2; string currency = 3; repeated Candle candles = 4; }

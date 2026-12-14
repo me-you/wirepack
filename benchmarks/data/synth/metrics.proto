@@ -1,0 +1,3 @@
+syntax = "proto3";
+message Point { int64 ts = 1; double cpu = 2; double mem = 3; double load1 = 4; int64 disk_read = 5; int64 disk_write = 6; int64 net_in = 7; int64 net_out = 8; bool healthy = 9; }
+message Series { string host = 1; int32 interval_sec = 2; repeated Point points = 3; }

@@ -1,0 +1,3 @@
+syntax = "proto3";
+message Settings { string theme = 1; string lang = 2; bool push_enabled = 3; }
+message UserProfile { int64 id = 1; string name = 2; string email = 3; string bio = 4; int64 follower_count = 5; int64 following_count = 6; string created_at = 7; Settings settings = 8; }

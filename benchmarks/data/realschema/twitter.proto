@@ -1,0 +1,192 @@
+syntax = "proto3";
+message SearchMetadata {
+  double completed_in = 1;
+  int64 count = 2;
+  int64 max_id = 3;
+  string max_id_str = 4;
+  string next_results = 5;
+  string query = 6;
+  string refresh_url = 7;
+  int64 since_id = 8;
+  string since_id_str = 9;
+}
+message Hashtags {
+  repeated int64 indices = 1;
+  string text = 2;
+}
+message Urls {
+  string display_url = 1;
+  string expanded_url = 2;
+  repeated int64 indices = 3;
+  string url = 4;
+}
+message UserMentions {
+  int64 id = 1;
+  string id_str = 2;
+  repeated int64 indices = 3;
+  string name = 4;
+  string screen_name = 5;
+}
+message Large {
+  int64 h = 1;
+  string resize = 2;
+  int64 w = 3;
+}
+message Sizes {
+  Large large = 1;
+  Large medium = 2;
+  Large small = 3;
+  Large thumb = 4;
+}
+message Media {
+  string display_url = 1;
+  string expanded_url = 2;
+  int64 id = 3;
+  string id_str = 4;
+  repeated int64 indices = 5;
+  string media_url = 6;
+  string media_url_https = 7;
+  Sizes sizes = 8;
+  optional int64 source_status_id = 9;
+  optional string source_status_id_str = 10;
+  string type = 11;
+  string url = 12;
+}
+message Entities {
+  repeated Hashtags hashtags = 1;
+  repeated string symbols = 2;
+  repeated Urls urls = 3;
+  repeated UserMentions user_mentions = 4;
+  repeated Media media = 5;
+}
+message Metadata {
+  string iso_language_code = 1;
+  string result_type = 2;
+}
+message Description {
+  repeated Urls urls = 1;
+}
+message Entities2 {
+  Description description = 1;
+  Description url = 2;
+}
+message User {
+  bool contributors_enabled = 1;
+  string created_at = 2;
+  bool default_profile = 3;
+  bool default_profile_image = 4;
+  string description = 5;
+  Entities2 entities = 6;
+  int64 favourites_count = 7;
+  bool follow_request_sent = 8;
+  int64 followers_count = 9;
+  bool following = 10;
+  int64 friends_count = 11;
+  bool geo_enabled = 12;
+  int64 id = 13;
+  string id_str = 14;
+  bool is_translation_enabled = 15;
+  bool is_translator = 16;
+  string lang = 17;
+  int64 listed_count = 18;
+  string location = 19;
+  string name = 20;
+  bool notifications = 21;
+  string profile_background_color = 22;
+  string profile_background_image_url = 23;
+  string profile_background_image_url_https = 24;
+  bool profile_background_tile = 25;
+  optional string profile_banner_url = 26;
+  string profile_image_url = 27;
+  string profile_image_url_https = 28;
+  string profile_link_color = 29;
+  string profile_sidebar_border_color = 30;
+  string profile_sidebar_fill_color = 31;
+  string profile_text_color = 32;
+  bool profile_use_background_image = 33;
+  bool protected = 34;
+  string screen_name = 35;
+  int64 statuses_count = 36;
+  optional string time_zone = 37;
+  optional string url = 38;
+  optional int64 utc_offset = 39;
+  bool verified = 40;
+}
+message Media2 {
+  string display_url = 1;
+  string expanded_url = 2;
+  int64 id = 3;
+  string id_str = 4;
+  repeated int64 indices = 5;
+  string media_url = 6;
+  string media_url_https = 7;
+  Sizes sizes = 8;
+  string type = 9;
+  string url = 10;
+  optional int64 source_status_id = 11;
+  optional string source_status_id_str = 12;
+}
+message Entities3 {
+  repeated Hashtags hashtags = 1;
+  repeated Media2 media = 2;
+  repeated string symbols = 3;
+  repeated Urls urls = 4;
+  repeated UserMentions user_mentions = 5;
+}
+message RetweetedStatus {
+  optional string contributors = 1;
+  optional string coordinates = 2;
+  string created_at = 3;
+  Entities3 entities = 4;
+  int64 favorite_count = 5;
+  bool favorited = 6;
+  optional string geo = 7;
+  int64 id = 8;
+  string id_str = 9;
+  optional string in_reply_to_screen_name = 10;
+  optional int64 in_reply_to_status_id = 11;
+  optional string in_reply_to_status_id_str = 12;
+  optional int64 in_reply_to_user_id = 13;
+  optional string in_reply_to_user_id_str = 14;
+  string lang = 15;
+  Metadata metadata = 16;
+  optional string place = 17;
+  optional bool possibly_sensitive = 18;
+  int64 retweet_count = 19;
+  bool retweeted = 20;
+  string source = 21;
+  string text = 22;
+  bool truncated = 23;
+  User user = 24;
+}
+message Statuses {
+  optional string contributors = 1;
+  optional string coordinates = 2;
+  string created_at = 3;
+  Entities entities = 4;
+  int64 favorite_count = 5;
+  bool favorited = 6;
+  optional string geo = 7;
+  int64 id = 8;
+  string id_str = 9;
+  optional string in_reply_to_screen_name = 10;
+  optional int64 in_reply_to_status_id = 11;
+  optional string in_reply_to_status_id_str = 12;
+  optional int64 in_reply_to_user_id = 13;
+  optional string in_reply_to_user_id_str = 14;
+  string lang = 15;
+  Metadata metadata = 16;
+  optional string place = 17;
+  int64 retweet_count = 18;
+  bool retweeted = 19;
+  string source = 20;
+  string text = 21;
+  bool truncated = 22;
+  User user = 23;
+  optional bool possibly_sensitive = 24;
+  RetweetedStatus retweeted_status = 25;
+}
+message Root {
+  SearchMetadata search_metadata = 1;
+  repeated Statuses statuses = 2;
+}

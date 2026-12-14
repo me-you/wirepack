@@ -1,0 +1,5901 @@
+{
+  "node": "v22.23.5",
+  "results": [
+    {
+      "kind": "synth",
+      "name": "ec_products",
+      "title": "E-commerce product list (200 items)",
+      "messages": 1,
+      "jsonSize": 75260,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 75260,
+          "ok": true,
+          "enc": 376.3275234374994,
+          "dec": 395.8842890625007
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 13600,
+          "ok": true,
+          "enc": 1629.0088437500003,
+          "dec": 542.8967968749987
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 12659,
+          "ok": true,
+          "enc": 2383.150937500005,
+          "dec": 815.401718750003
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 14130,
+          "ok": true,
+          "enc": 1164.719749999989,
+          "dec": 746.3173437500004
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 62299,
+          "ok": true,
+          "enc": 634.4474843749949,
+          "dec": 612.9869218749989
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 39644,
+          "ok": true,
+          "enc": 260.8493593750012,
+          "dec": 177.01017578124834
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 63180,
+          "ok": true,
+          "enc": 322.86220312500546,
+          "dec": 349.1538437499955
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 18241,
+          "ok": true,
+          "enc": 476.9859062500075,
+          "dec": 270.92141406249937
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 10891,
+          "ok": true,
+          "enc": 863.6957968750067,
+          "dec": 410.7995390625021
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 9567,
+          "ok": true,
+          "enc": 1463.0195312499836,
+          "dec": 534.459499999997
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 18241,
+          "ok": true,
+          "enc": 1521.7376250000143,
+          "dec": 929.8813124999867
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 41465,
+          "ok": true,
+          "enc": 170.98928125000157,
+          "dec": 343.1692265625017
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 13612,
+          "ok": true,
+          "enc": 944.0488750000213,
+          "dec": 474.0417656250031
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 18147,
+          "ok": true,
+          "enc": 640.0614374999805,
+          "dec": 307.0768203125027
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 10692,
+          "ok": true,
+          "enc": 781.461500000006,
+          "dec": 527.4443593750107
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 9295,
+          "ok": true,
+          "enc": 1095.9577187500145,
+          "dec": 593.9436250000085
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 18147,
+          "ok": true,
+          "enc": 1512.7517812500173,
+          "dec": 1458.0735937499867
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 14024,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 13194,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 14927,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 13151,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 12606,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 13930,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 14078,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 13143,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 14912,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 10578,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 12962,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 14455,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 10494,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "access_logs",
+      "title": "Access logs (500 entries)",
+      "messages": 1,
+      "jsonSize": 176591,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 176591,
+          "ok": true,
+          "enc": 651.1390937500039,
+          "dec": 305.24980468749163
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 28092,
+          "ok": true,
+          "enc": 1989.7419999999784,
+          "dec": 976.7869843750248
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 26183,
+          "ok": true,
+          "enc": 3960.492875,
+          "dec": 939.0081093749814
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 30202,
+          "ok": true,
+          "enc": 1506.9820312500042,
+          "dec": 878.4985937499812
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 156751,
+          "ok": true,
+          "enc": 1604.0823124999974,
+          "dec": 1956.9468124999503
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 117835,
+          "ok": true,
+          "enc": 784.5097656250175,
+          "dec": 176.6601171874953
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 158358,
+          "ok": true,
+          "enc": 640.7623906249853,
+          "dec": 575.2355781250174
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 40717,
+          "ok": true,
+          "enc": 906.6060312500213,
+          "dec": 582.5038281249988
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 22560,
+          "ok": true,
+          "enc": 1464.8654687500198,
+          "dec": 1032.9323750000299
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 20554,
+          "ok": true,
+          "enc": 2277.875937499971,
+          "dec": 787.4137968750006
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 40717,
+          "ok": true,
+          "enc": 1539.3379375000222,
+          "dec": 1288.3164062500327
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 122224,
+          "ok": true,
+          "enc": 406.5161718750119,
+          "dec": 397.21735156248883
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 28768,
+          "ok": true,
+          "enc": 2001.8216874998416,
+          "dec": 716.7077500000687
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 40655,
+          "ok": true,
+          "enc": 1259.3213437500026,
+          "dec": 990.1910625000028
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 23134,
+          "ok": true,
+          "enc": 1543.4601250000242,
+          "dec": 1116.5604687499808
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 20348,
+          "ok": true,
+          "enc": 3071.0118125000463,
+          "dec": 1249.0720937499873
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 40655,
+          "ok": true,
+          "enc": 2317.7511875001073,
+          "dec": 2214.039875000026
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 28146,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 26526,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 30600,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 26634,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 25540,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 26850,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 28218,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 26526,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 30377,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 22094,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 27235,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 29186,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 22036,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "chat_messages",
+      "title": "Chat messages (200)",
+      "messages": 1,
+      "jsonSize": 85276,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 85276,
+          "ok": true,
+          "enc": 419.47152343749394,
+          "dec": 397.80889843748923
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 6301,
+          "ok": true,
+          "enc": 1063.2614687499427,
+          "dec": 430.8107265624983
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 5753,
+          "ok": true,
+          "enc": 991.8470937500388,
+          "dec": 467.41240624999136
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 6583,
+          "ok": true,
+          "enc": 499.52081249995217,
+          "dec": 446.4185078124956
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 75325,
+          "ok": true,
+          "enc": 455.12650000000576,
+          "dec": 538.7712812499785
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 56716,
+          "ok": true,
+          "enc": 229.1265781250047,
+          "dec": 221.01100781249272
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 76641,
+          "ok": true,
+          "enc": 321.6549453125026,
+          "dec": 416.1561328125174
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 18251,
+          "ok": true,
+          "enc": 460.96056250001993,
+          "dec": 242.45318749999
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 4490,
+          "ok": true,
+          "enc": 628.0655312500016,
+          "dec": 276.29235937499175
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 4233,
+          "ok": true,
+          "enc": 883.450718749998,
+          "dec": 285.42657812499783
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 18251,
+          "ok": true,
+          "enc": 911.4881718750212,
+          "dec": 848.9085781250196
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 58090,
+          "ok": true,
+          "enc": 202.00103124999202,
+          "dec": 336.25817187498797
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 6669,
+          "ok": true,
+          "enc": 744.8166562500091,
+          "dec": 395.7673437499807
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 18171,
+          "ok": true,
+          "enc": 376.304945312512,
+          "dec": 255.26975781249917
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 4405,
+          "ok": true,
+          "enc": 606.2237343750212,
+          "dec": 289.6760312499964
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 4172,
+          "ok": true,
+          "enc": 683.6662187499769,
+          "dec": 263.869093750003
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 18171,
+          "ok": true,
+          "enc": 833.7572812500298,
+          "dec": 1258.9954375000616
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 6457,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 5937,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 6767,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 6295,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 5838,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 6505,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 6462,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 5962,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 6773,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 4456,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 6200,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 7062,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 4371,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "metrics",
+      "title": "Server time-series metrics (1,440 points)",
+      "messages": 1,
+      "jsonSize": 209037,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 209037,
+          "ok": true,
+          "enc": 1262.0028437499968,
+          "dec": 942.2527343750176
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 45443,
+          "ok": true,
+          "enc": 6352.544249999937,
+          "dec": 1215.4428124999868
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 45661,
+          "ok": true,
+          "enc": 5643.107249999957,
+          "dec": 1080.7042500000534
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 52017,
+          "ok": true,
+          "enc": 2804.1638750000857,
+          "dec": 1216.9705624999096
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 163837,
+          "ok": true,
+          "enc": 968.8213437500508,
+          "dec": 727.9444218750086
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 76108,
+          "ok": true,
+          "enc": 532.4377968750014,
+          "dec": 167.66489453124223
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 166882,
+          "ok": true,
+          "enc": 893.9256562500759,
+          "dec": 919.8395468749823
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 28786,
+          "ok": true,
+          "enc": 1667.6280624999436,
+          "dec": 662.0913125000243
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 25882,
+          "ok": true,
+          "enc": 1798.3878125000956,
+          "dec": 751.7810937499689
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 24665,
+          "ok": true,
+          "enc": 2145.1387500001147,
+          "dec": 848.960218749994
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 28786,
+          "ok": true,
+          "enc": 3978.6978749998525,
+          "dec": 2007.6764999998886
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 79614,
+          "ok": true,
+          "enc": 453.5615078124806,
+          "dec": 368.77513281251595
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 41813,
+          "ok": true,
+          "enc": 3696.340125000461,
+          "dec": 898.3160937499406
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 28724,
+          "ok": true,
+          "enc": 2028.4350624997387,
+          "dec": 835.1238124998872
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 25691,
+          "ok": true,
+          "enc": 1674.4400625000253,
+          "dec": 876.4984843750199
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 24524,
+          "ok": true,
+          "enc": 1886.5819375000683,
+          "dec": 900.8644531249956
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 28724,
+          "ok": true,
+          "enc": 2882.0639999999003,
+          "dec": 1872.6468125000792
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 46120,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 39637,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 42243,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 41332,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 37774,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 40941,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 46265,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 39726,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 42114,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 25522,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 41037,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 44131,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 25451,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "places",
+      "title": "Store search on a map (200 places)",
+      "messages": 1,
+      "jsonSize": 51451,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 51451,
+          "ok": true,
+          "enc": 246.21065625001393,
+          "dec": 315.33311718749246
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 11071,
+          "ok": true,
+          "enc": 1048.0185624999194,
+          "dec": 273.0222031250378
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 10483,
+          "ok": true,
+          "enc": 1006.108312500146,
+          "dec": 341.13619531251516
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 11667,
+          "ok": true,
+          "enc": 523.101695312505,
+          "dec": 285.62717968748075
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 43541,
+          "ok": true,
+          "enc": 301.45693750000646,
+          "dec": 302.35089843750984
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 25453,
+          "ok": true,
+          "enc": 154.16505078124487,
+          "dec": 114.75452929687435
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 44259,
+          "ok": true,
+          "enc": 246.28664843754677,
+          "dec": 264.2246249999971
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 14649,
+          "ok": true,
+          "enc": 380.9731249999686,
+          "dec": 173.26955859374493
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 9403,
+          "ok": true,
+          "enc": 483.9054843749864,
+          "dec": 212.01947656248876
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 8471,
+          "ok": true,
+          "enc": 742.283749999956,
+          "dec": 266.3592812500042
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 14649,
+          "ok": true,
+          "enc": 521.9680156250206,
+          "dec": 510.2135781249899
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 26604,
+          "ok": true,
+          "enc": 111.85854687499841,
+          "dec": 149.73640624998552
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 12162,
+          "ok": true,
+          "enc": 501.2878437501058,
+          "dec": 208.1045585937602
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 14564,
+          "ok": true,
+          "enc": 478.9180000000215,
+          "dec": 275.127937499974
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 9423,
+          "ok": true,
+          "enc": 601.4355625000007,
+          "dec": 249.9851093749612
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 8440,
+          "ok": true,
+          "enc": 744.5451249999451,
+          "dec": 311.1219218749852
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 14564,
+          "ok": true,
+          "enc": 605.963000000088,
+          "dec": 502.9572031249927
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 12531,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 12061,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 13042,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 11946,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 11447,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 12479,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 12565,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 12103,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 13021,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 9167,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 11843,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 12749,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 9100,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "events",
+      "title": "Events with different fields by type (300)",
+      "messages": 1,
+      "jsonSize": 41284,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 41284,
+          "ok": true,
+          "enc": 82.59594921875646,
+          "dec": 109.6133417968872
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 8075,
+          "ok": true,
+          "enc": 481.6654999999628,
+          "dec": 145.824507812506
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 7633,
+          "ok": true,
+          "enc": 759.2364218750163,
+          "dec": 156.59257421873463
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 8232,
+          "ok": true,
+          "enc": 266.00940624996383,
+          "dec": 173.3599804687458
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 34003,
+          "ok": true,
+          "enc": 277.0826796875099,
+          "dec": 323.19233593750596
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 23546,
+          "ok": true,
+          "enc": 163.5009492187578,
+          "dec": 60.14238671875205
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 34952,
+          "ok": true,
+          "enc": 248.05639843748395,
+          "dec": 243.10001171875228
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 18431,
+          "ok": true,
+          "enc": 464.43699999997534,
+          "dec": 303.871499999957
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 7941,
+          "ok": true,
+          "enc": 983.2476562498869,
+          "dec": 229.43074218750326
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 7458,
+          "ok": true,
+          "enc": 1091.140812499816,
+          "dec": 394.235437500015
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 18431,
+          "ok": true,
+          "enc": 724.7145312500152,
+          "dec": 660.2277187499794
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 25111,
+          "ok": true,
+          "enc": 234.35140234374785,
+          "dec": 107.5212246093713
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 7906,
+          "ok": true,
+          "enc": 480.5642734374942,
+          "dec": 165.30812499996728
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 8605,
+          "ok": true,
+          "enc": 380.8518828125216,
+          "dec": 314.4430078124856
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 6127,
+          "ok": true,
+          "enc": 488.98332031251357,
+          "dec": 553.7177578125352
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 5648,
+          "ok": true,
+          "enc": 669.8846718750247,
+          "dec": 403.8116953125268
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 8605,
+          "ok": true,
+          "enc": 518.1902343750835,
+          "dec": 821.7726562500047
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 8084,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 7608,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 8521,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 7698,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 7309,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 7824,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 8093,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 7642,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 8478,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 7820,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 7494,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 7939,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 6125,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "random_ids",
+      "title": "Random IDs and tokens (300, worst case)",
+      "messages": 1,
+      "jsonSize": 65859,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 65859,
+          "ok": true,
+          "enc": 115.49016210938134,
+          "dec": 73.66493359374715
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 35391,
+          "ok": true,
+          "enc": 1576.5487812500396,
+          "dec": 299.224132812526
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 35226,
+          "ok": true,
+          "enc": 1928.2565624998824,
+          "dec": 297.9225703124939
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 34407,
+          "ok": true,
+          "enc": 500.1766249999946,
+          "dec": 195.08288281249975
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 59709,
+          "ok": true,
+          "enc": 366.753335937517,
+          "dec": 486.41078125001513
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 50745,
+          "ok": true,
+          "enc": 353.546703125005,
+          "dec": 60.48954882813007
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 60311,
+          "ok": true,
+          "enc": 280.00882031250285,
+          "dec": 164.2038671874957
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 49215,
+          "ok": true,
+          "enc": 380.6542812499174,
+          "dec": 365.337070312421
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 34118,
+          "ok": true,
+          "enc": 562.6698906248748,
+          "dec": 414.8884999999609
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 30945,
+          "ok": true,
+          "enc": 1865.4911250000623,
+          "dec": 551.4985937500114
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 49215,
+          "ok": true,
+          "enc": 446.9586249999793,
+          "dec": 315.9451328125442
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 51563,
+          "ok": true,
+          "enc": 134.81992968740997,
+          "dec": 182.89658984377866
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 35362,
+          "ok": true,
+          "enc": 1421.9210625001324,
+          "dec": 402.7214999999842
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 49197,
+          "ok": true,
+          "enc": 335.5271406248903,
+          "dec": 374.45291406243086
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 34117,
+          "ok": true,
+          "enc": 548.9167499999894,
+          "dec": 618.2823437500247
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 30926,
+          "ok": true,
+          "enc": 1506.0469062500488,
+          "dec": 496.75953125006345
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 49197,
+          "ok": true,
+          "enc": 356.10428124994087,
+          "dec": 356.4646328125036
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 35645,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 34994,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 34485,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 34774,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 34647,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 35257,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 35633,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 35005,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 34459,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 32226,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 35214,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 35512,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 32225,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "profile",
+      "title": "Small response (one profile)",
+      "messages": 1,
+      "jsonSize": 297,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 297,
+          "ok": true,
+          "enc": 3.0305264282226574,
+          "dec": 1.3169334106444275
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 276,
+          "ok": true,
+          "enc": 22.811100097655412,
+          "dec": 9.603201171874076
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 234,
+          "ok": true,
+          "enc": 27.040809570308966,
+          "dec": 11.763137695311343
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 277,
+          "ok": true,
+          "enc": 40.2744443359353,
+          "dec": 29.204415527345873
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 251,
+          "ok": true,
+          "enc": 5.051824890137446,
+          "dec": 2.9950609741211665
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 257,
+          "ok": true,
+          "enc": 1.6507486572265861,
+          "dec": 2.133584899902452
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 255,
+          "ok": true,
+          "enc": 1.2806429443359413,
+          "dec": 1.9663702392573867
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 253,
+          "ok": true,
+          "enc": 7.673572509766302,
+          "dec": 4.8676136474608
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 249,
+          "ok": true,
+          "enc": 45.038252929685996,
+          "dec": 31.119468261721295
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 220,
+          "ok": true,
+          "enc": 42.55243945311804,
+          "dec": 14.209191162109391
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 253,
+          "ok": true,
+          "enc": 5.402209594727481,
+          "dec": 4.963700073242094
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 165,
+          "ok": true,
+          "enc": 1.405812927246064,
+          "dec": 1.223187103271517
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 180,
+          "ok": true,
+          "enc": 20.07286181640211,
+          "dec": 7.951313232421597
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 152,
+          "ok": true,
+          "enc": 1.56974392700171,
+          "dec": 3.2162641601560793
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 156,
+          "ok": true,
+          "enc": 41.46952539062454,
+          "dec": 29.479621093742026
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 156,
+          "ok": true,
+          "enc": 31.188610351563284,
+          "dec": 10.080666015625184
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 152,
+          "ok": true,
+          "enc": 6.698292480468382,
+          "dec": 6.316699462889375
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 259,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 217,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 247,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 266,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 225,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 256,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 260,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 223,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 251,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 259,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 169,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 169,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 167,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "music_tracks",
+      "title": "Music track list (100)",
+      "messages": 1,
+      "jsonSize": 40153,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 40153,
+          "ok": true,
+          "enc": 150.8953789062275,
+          "dec": 138.10434765622404
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 6312,
+          "ok": true,
+          "enc": 754.7560156249347,
+          "dec": 183.21602734374665
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 5683,
+          "ok": true,
+          "enc": 712.2182187499675,
+          "dec": 195.04649218748682
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 6272,
+          "ok": true,
+          "enc": 318.1208828124227,
+          "dec": 292.58256249994474
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 33004,
+          "ok": true,
+          "enc": 365.10693750005885,
+          "dec": 301.4096484375841
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 19153,
+          "ok": true,
+          "enc": 208.8785546874874,
+          "dec": 50.32363671875828
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 33411,
+          "ok": true,
+          "enc": 216.05554687499762,
+          "dec": 182.44328906251894
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 5686,
+          "ok": true,
+          "enc": 358.1558749999658,
+          "dec": 121.77514843750714
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 3703,
+          "ok": true,
+          "enc": 420.9533124999325,
+          "dec": 168.12982031251522
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 3548,
+          "ok": true,
+          "enc": 573.2812968751659,
+          "dec": 157.49932812497036
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 5686,
+          "ok": true,
+          "enc": 635.5454921874752,
+          "dec": 451.8292343749408
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 19280,
+          "ok": true,
+          "enc": 102.54224609374774,
+          "dec": 107.63556445311906
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 6034,
+          "ok": true,
+          "enc": 348.60395312500714,
+          "dec": 151.46650000002637
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 5575,
+          "ok": true,
+          "enc": 303.60476562509575,
+          "dec": 165.73527734374238
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 3611,
+          "ok": true,
+          "enc": 456.0551718750503,
+          "dec": 194.30268749999868
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 3459,
+          "ok": true,
+          "enc": 517.1857499999533,
+          "dec": 271.5856406250623
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 5575,
+          "ok": true,
+          "enc": 742.0206562499061,
+          "dec": 707.0675468751233
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 6302,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 5673,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 6220,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 5808,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 5291,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 5956,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 6352,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 5674,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 6217,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 3721,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 5616,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 6258,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 3632,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "news_articles",
+      "title": "Japanese news articles (100)",
+      "messages": 1,
+      "jsonSize": 56048,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 56048,
+          "ok": true,
+          "enc": 142.8459257812733,
+          "dec": 334.45800000004056
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 5771,
+          "ok": true,
+          "enc": 706.5158281250206,
+          "dec": 413.0620703125487
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 5201,
+          "ok": true,
+          "enc": 994.2456875000971,
+          "dec": 289.84348437495555
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 6439,
+          "ok": true,
+          "enc": 308.9727890625227,
+          "dec": 326.45207812504395
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 50621,
+          "ok": true,
+          "enc": 294.93862499998613,
+          "dec": 461.63914062503864
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 39843,
+          "ok": true,
+          "enc": 140.8876914062489,
+          "dec": 239.96604687499712
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 51041,
+          "ok": true,
+          "enc": 346.88711718752074,
+          "dec": 538.9362343751145
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 27071,
+          "ok": true,
+          "enc": 590.9112187500796,
+          "dec": 213.01370703127986
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 4108,
+          "ok": true,
+          "enc": 583.3301406250939,
+          "dec": 364.0554296874825
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 3828,
+          "ok": true,
+          "enc": 997.2430781249386,
+          "dec": 277.70570312497966
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 27071,
+          "ok": true,
+          "enc": 638.9832656250292,
+          "dec": 580.6807500000559
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 40324,
+          "ok": true,
+          "enc": 179.1568242187509,
+          "dec": 266.3602968749501
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 6049,
+          "ok": true,
+          "enc": 596.2729531249806,
+          "dec": 323.28661718747753
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 26982,
+          "ok": true,
+          "enc": 291.39376562500274,
+          "dec": 223.53072656250106
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 4010,
+          "ok": true,
+          "enc": 462.65660937501707,
+          "dec": 269.5468828125058
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 3797,
+          "ok": true,
+          "enc": 572.0392343750973,
+          "dec": 278.36342187504215
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 26982,
+          "ok": true,
+          "enc": 436.0183359374332,
+          "dec": 540.8578437500182
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 6256,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 5722,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 6987,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 5897,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 5518,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 6265,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 6269,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 5720,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 6972,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 4022,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 5721,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 6357,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 3925,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "nested_graphql",
+      "title": "Deep nesting (GraphQL-like, 5 levels)",
+      "messages": 1,
+      "jsonSize": 38139,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 38139,
+          "ok": true,
+          "enc": 106.92155664062852,
+          "dec": 195.61540234371932
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 3733,
+          "ok": true,
+          "enc": 341.8124374999252,
+          "dec": 199.15095312501307
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 3406,
+          "ok": true,
+          "enc": 507.3512343751645,
+          "dec": 267.40718749999814
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 4071,
+          "ok": true,
+          "enc": 355.32613281247905,
+          "dec": 325.81310937496255
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 33266,
+          "ok": true,
+          "enc": 305.4901328124515,
+          "dec": 364.13228906246786
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 23755,
+          "ok": true,
+          "enc": 175.10233984370416,
+          "dec": 98.84512890627661
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 34250,
+          "ok": true,
+          "enc": 174.38869140625002,
+          "dec": 182.9437382812671
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 3186,
+          "ok": true,
+          "enc": 232.1739062499546,
+          "dec": 102.50601757812206
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 2305,
+          "ok": true,
+          "enc": 296.7103671874156,
+          "dec": 131.69465234369682
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 2131,
+          "ok": true,
+          "enc": 406.26945312510543,
+          "dec": 124.3947578125244
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 3186,
+          "ok": true,
+          "enc": 397.39044531245327,
+          "dec": 643.3359218749501
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 24687,
+          "ok": true,
+          "enc": 112.78519140626031,
+          "dec": 147.3241328125141
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 3752,
+          "ok": true,
+          "enc": 330.7121875000121,
+          "dec": 178.87577734376237
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 3072,
+          "ok": true,
+          "enc": 266.19674218750333,
+          "dec": 108.48847851562482
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 2215,
+          "ok": true,
+          "enc": 270.46903124994515,
+          "dec": 138.7668867187699
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 2069,
+          "ok": true,
+          "enc": 326.8976093750098,
+          "dec": 131.25371093752847
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 3072,
+          "ok": true,
+          "enc": 379.0600156251003,
+          "dec": 447.03066406248126
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 3800,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 3521,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 4207,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 3604,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 3422,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 3842,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 3814,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 3540,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 4293,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 2305,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 3491,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 3876,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 2220,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "stock_candles",
+      "title": "Stock candles (1,000 one-minute bars)",
+      "messages": 1,
+      "jsonSize": 84097,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 84097,
+          "ok": true,
+          "enc": 573.2073203124628,
+          "dec": 291.5368828125793
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 17708,
+          "ok": true,
+          "enc": 3153.6677499998405,
+          "dec": 652.4851562501226
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 16448,
+          "ok": true,
+          "enc": 3220.4413750005187,
+          "dec": 678.8025937501061
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 18372,
+          "ok": true,
+          "enc": 1101.2919687495923,
+          "dec": 628.4250937501383
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 72785,
+          "ok": true,
+          "enc": 702.0166562499526,
+          "dec": 845.9493437499077
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 60803,
+          "ok": true,
+          "enc": 390.72248437514645,
+          "dec": 167.36047656246456
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 74787,
+          "ok": true,
+          "enc": 500.7968749998781,
+          "dec": 300.86450781254825
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 10034,
+          "ok": true,
+          "enc": 975.4694374996689,
+          "dec": 633.5386406249199
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 6976,
+          "ok": true,
+          "enc": 1618.134343750171,
+          "dec": 768.9299218748147
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 6764,
+          "ok": true,
+          "enc": 1173.7393437497303,
+          "dec": 804.6022500000163
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 10034,
+          "ok": true,
+          "enc": 1922.688874999949,
+          "dec": 1877.7873749995706
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 64606,
+          "ok": true,
+          "enc": 422.88953906245297,
+          "dec": 372.6929921874671
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 18713,
+          "ok": true,
+          "enc": 2728.581312499955,
+          "dec": 538.0718281248846
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 10011,
+          "ok": true,
+          "enc": 967.1928437496717,
+          "dec": 523.1422187500812
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 6953,
+          "ok": true,
+          "enc": 983.0914062499687,
+          "dec": 631.2154218751402
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 6739,
+          "ok": true,
+          "enc": 1286.9898749995627,
+          "dec": 630.6199218749953
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 10011,
+          "ok": true,
+          "enc": 1647.9894062499625,
+          "dec": 1226.3186250002036
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 19174,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 15703,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 18659,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 17285,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 15384,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 18801,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 19135,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 15733,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 18661,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 7004,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 15382,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 19018,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 6980,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "synth",
+      "name": "notifications",
+      "title": "Small notifications sent one by one (500)",
+      "messages": 500,
+      "jsonSize": 100195,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 100195,
+          "ok": true,
+          "enc": 1638.0615156249405,
+          "dec": 471.0133437499735
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 95768,
+          "ok": true,
+          "enc": 14240.96150000696,
+          "dec": 5634.921999999278
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 80496,
+          "ok": true,
+          "enc": 22248.599500002456,
+          "dec": 7062.327250001545
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 93101,
+          "ok": true,
+          "enc": 21043.21300000447,
+          "dec": 26569.342000002507
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 80988,
+          "ok": true,
+          "enc": 1436.3840625001103,
+          "dec": 981.146781249663
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 83988,
+          "ok": true,
+          "enc": 701.4655312498235,
+          "dec": 777.4034531248617
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 83030,
+          "ok": true,
+          "enc": 559.4675625000036,
+          "dec": 655.9838750001745
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 80509,
+          "ok": true,
+          "enc": 3914.0566249989206,
+          "dec": 1205.5053750000297
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 84820,
+          "ok": true,
+          "enc": 16883.82300000376,
+          "dec": 15943.892499999492
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 77455,
+          "ok": true,
+          "enc": 24744.07500000234,
+          "dec": 7983.876250000321
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 80509,
+          "ok": true,
+          "enc": 2796.5488125000775,
+          "dec": 2249.2868125000314
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 55284,
+          "ok": true,
+          "enc": 446.7504843750021,
+          "dec": 398.326812500045
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 65331,
+          "ok": true,
+          "enc": 14261.71050000994,
+          "dec": 4260.971687499477
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 48784,
+          "ok": true,
+          "enc": 805.8023749999847,
+          "dec": 1991.0024375003559
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 53074,
+          "ok": true,
+          "enc": 19288.700499993865,
+          "dec": 16902.004999981727
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 50271,
+          "ok": true,
+          "enc": 18052.73299998953,
+          "dec": 7433.363249998365
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 48784,
+          "ok": true,
+          "enc": 2703.1615625000995,
+          "dec": 1850.900562500101
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 91521,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 77876,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 85274,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 93859,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 80729,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 88278,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 91010,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 78684,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 87150,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 90386,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 56321,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 59592,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 59077,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "twitter",
+      "title": "Twitter search results",
+      "messages": 1,
+      "jsonSize": 466906,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 466906,
+          "ok": true,
+          "enc": 1816.1170624998704,
+          "dec": 2309.4969374997163
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 45220,
+          "ok": true,
+          "enc": 4662.394999999378,
+          "dec": 3473.32649999953
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 35367,
+          "ok": true,
+          "enc": 5877.58075000238,
+          "dec": 3127.277999999933
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 40985,
+          "ok": true,
+          "enc": 3772.488437500215,
+          "dec": 3412.3354999992443
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 401510,
+          "ok": true,
+          "enc": 4153.486749997683,
+          "dec": 5899.363249998714
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 223376,
+          "ok": true,
+          "enc": 1609.0291562504717,
+          "dec": 1316.4199374996315
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 405081,
+          "ok": true,
+          "enc": 2613.139812499867,
+          "dec": 3302.952562498831
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 94673,
+          "ok": true,
+          "enc": 3574.949249999918,
+          "dec": 1575.123093750335
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 37418,
+          "ok": true,
+          "enc": 3843.1937499990454,
+          "dec": 1715.8944062502997
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 32600,
+          "ok": true,
+          "enc": 5915.503249998437,
+          "dec": 2184.640125000442
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 94001,
+          "ok": true,
+          "enc": 5384.0711250013555,
+          "dec": 4405.747749999136
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 224305,
+          "ok": true,
+          "enc": 1599.4311249996827,
+          "dec": 1457.9447187497863
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 42577,
+          "ok": true,
+          "enc": 3377.752625001449,
+          "dec": 1677.0192499998302
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 92405,
+          "ok": true,
+          "enc": 1978.3048125009373,
+          "dec": 1380.8660312497523
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 36702,
+          "ok": true,
+          "enc": 2868.0999375010288,
+          "dec": 1826.1997187501038
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 31975,
+          "ok": true,
+          "enc": 5489.467874998809,
+          "dec": 2765.261749998899
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 92405,
+          "ok": true,
+          "enc": 4729.053999999451,
+          "dec": 4329.452250000031
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 46132,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 38522,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 42564,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 40999,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 35022,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 38978,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 46263,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 37131,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 42561,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 37995,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 36369,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 40215,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 38597,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "twitter_timeline",
+      "title": "Twitter timeline",
+      "messages": 1,
+      "jsonSize": 40872,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 40872,
+          "ok": true,
+          "enc": 97.13463281252643,
+          "dec": 97.79494335936079
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 7865,
+          "ok": true,
+          "enc": 428.53790625008514,
+          "dec": 166.12831249994997
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 7439,
+          "ok": true,
+          "enc": 699.7876093746527,
+          "dec": 194.1327578124401
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 8404,
+          "ok": true,
+          "enc": 300.1827812499869,
+          "dec": 181.31816406241796
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 34388,
+          "ok": true,
+          "enc": 226.96118359374395,
+          "dec": 339.0270781249001
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 18699,
+          "ok": true,
+          "enc": 155.4012578125139,
+          "dec": 95.67844921878077
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 34667,
+          "ok": true,
+          "enc": 160.59266796878546,
+          "dec": 152.96399609371747
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 13701,
+          "ok": true,
+          "enc": 471.0799062499973,
+          "dec": 261.0545078125597
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 7211,
+          "ok": true,
+          "enc": 678.5046718750891,
+          "dec": 340.5863828124893
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 6810,
+          "ok": true,
+          "enc": 1297.6670937496237,
+          "dec": 218.32015234372193
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 13644,
+          "ok": true,
+          "enc": 484.57314062488877,
+          "dec": 514.5247031250619
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 16707,
+          "ok": true,
+          "enc": 82.3829140624639,
+          "dec": 70.6486406249951
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 7373,
+          "ok": true,
+          "enc": 308.9471171876994,
+          "dec": 135.06853906244487
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 12669,
+          "ok": true,
+          "enc": 274.2045156248878,
+          "dec": 173.80346484367237
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 6745,
+          "ok": true,
+          "enc": 399.1776015625419,
+          "dec": 290.5943125001613
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 6437,
+          "ok": true,
+          "enc": 794.7500156251408,
+          "dec": 272.9453984375141
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 12669,
+          "ok": true,
+          "enc": 634.9303906249588,
+          "dec": 415.3518281250399
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 8233,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 7725,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 8551,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 7786,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 7480,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 8067,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 8180,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 7686,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 8492,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 7125,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 7059,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 7546,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 6643,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "github_events",
+      "title": "GitHub events",
+      "messages": 1,
+      "jsonSize": 53329,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 53329,
+          "ok": true,
+          "enc": 123.54072851559295,
+          "dec": 100.58713281250675
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 9423,
+          "ok": true,
+          "enc": 613.357187499787,
+          "dec": 244.11410156255897
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 8403,
+          "ok": true,
+          "enc": 1035.8258437499899,
+          "dec": 209.4445898437698
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 9202,
+          "ok": true,
+          "enc": 327.884195312663,
+          "dec": 193.55084375001752
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 48969,
+          "ok": true,
+          "enc": 265.78106250008204,
+          "dec": 500.8024843750718
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 42752,
+          "ok": true,
+          "enc": 133.74374218744833,
+          "dec": 100.8445097656363
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 49330,
+          "ok": true,
+          "enc": 154.97964062501524,
+          "dec": 154.7276679687002
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 32203,
+          "ok": true,
+          "enc": 547.3664218752674,
+          "dec": 273.6136328126122
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 9253,
+          "ok": true,
+          "enc": 1057.0834843747434,
+          "dec": 467.14667968740287
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 8495,
+          "ok": true,
+          "enc": 1768.4666249997463,
+          "dec": 485.68621874983364
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 32255,
+          "ok": true,
+          "enc": 494.10568749999584,
+          "dec": 352.40731249996315
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 40648,
+          "ok": true,
+          "enc": 172.5203906250954,
+          "dec": 217.88204687527468
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 9172,
+          "ok": true,
+          "enc": 806.5413750000516,
+          "dec": 258.53639062484035
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 25169,
+          "ok": true,
+          "enc": 507.0964374999676,
+          "dec": 298.62841406247753
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 7434,
+          "ok": true,
+          "enc": 528.6862500001916,
+          "dec": 575.8075703126906
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 6805,
+          "ok": true,
+          "enc": 1226.3320312495125,
+          "dec": 457.9716718749296
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 25169,
+          "ok": true,
+          "enc": 691.4728437500344,
+          "dec": 488.2365781249973
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 10212,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 8908,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 9855,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 9671,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 8951,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 9782,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 10115,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 8819,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 9736,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 9032,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 8500,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 9316,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 7290,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "citm_catalog",
+      "title": "Ticket sales catalog",
+      "messages": 1,
+      "jsonSize": 500299,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 500299,
+          "ok": true,
+          "enc": 3133.7356562498826,
+          "dec": 2766.809171874911
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 16903,
+          "ok": true,
+          "enc": 5595.769812499839,
+          "dec": 2972.8564375000133
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 9676,
+          "ok": true,
+          "enc": 4458.439781250036,
+          "dec": 2681.260695312403
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 12349,
+          "ok": true,
+          "enc": 4008.470796874917,
+          "dec": 2810.9063749998313
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 342473,
+          "ok": true,
+          "enc": 3006.607843750089,
+          "dec": 4754.997062500024
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 114956,
+          "ok": true,
+          "enc": 2081.764765625394,
+          "dec": 906.778431640646
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 364245,
+          "ok": true,
+          "enc": 3085.515750000013,
+          "dec": 3019.6446093748364
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 39712,
+          "ok": true,
+          "enc": 5735.038374999931,
+          "dec": 2145.1258671875166
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 7832,
+          "ok": true,
+          "enc": 5834.264546875147,
+          "dec": 2412.8719453124177
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 6589,
+          "ok": true,
+          "enc": 5882.236968750021,
+          "dec": 2136.9276953123517
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 39712,
+          "ok": true,
+          "enc": 6878.9803437503,
+          "dec": 5955.859859374868
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 14828,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 9623,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 12889,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 10667,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 8648,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 10992,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 15224,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 9566,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 12985,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 7190,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "canada",
+      "title": "Canada borders (coordinates)",
+      "messages": 1,
+      "jsonSize": 2090234,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 2090234,
+          "ok": true,
+          "enc": 16139.769999999771,
+          "dec": 12011.485593749967
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 546886,
+          "ok": true,
+          "enc": 79622.37574999745,
+          "dec": 17391.09400000052
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 484818,
+          "ok": true,
+          "enc": 81987.57650000334,
+          "dec": 17709.053624999797
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 562019,
+          "ok": true,
+          "enc": 28389.68500000192,
+          "dec": 16923.654062498827
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 1056793,
+          "ok": true,
+          "enc": 9099.33715624993,
+          "dec": 4811.034406250201
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 1056810,
+          "ok": true,
+          "enc": 4307.654734375092,
+          "dec": 3731.876015624948
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 1056208,
+          "ok": true,
+          "enc": 5027.132812499985,
+          "dec": 3178.049140625262
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 945219,
+          "ok": true,
+          "enc": 18675.288500000534,
+          "dec": 6460.300749999988
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 455988,
+          "ok": true,
+          "enc": 24370.622000002186,
+          "dec": 9161.179250000714
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 413955,
+          "ok": true,
+          "enc": 52333.249750001414,
+          "dec": 9705.859937499554
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 945219,
+          "ok": true,
+          "enc": 27895.744499997818,
+          "dec": 23827.88887499919
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 945181,
+          "ok": true,
+          "enc": 11538.73725000085,
+          "dec": 6313.981359375248
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 456088,
+          "ok": true,
+          "enc": 19922.92649999945,
+          "dec": 8179.167250000319
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 414022,
+          "ok": true,
+          "enc": 46544.466250008554,
+          "dec": 11596.42103125043
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 945181,
+          "ok": true,
+          "enc": 29606.816874998913,
+          "dec": 18109.041249997972
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 468065,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 410743,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 449128,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 468084,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 410723,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 448823,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 467702,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 410547,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 448669,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 465867,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 465821,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "gsoc-2018",
+      "title": "Google Summer of Code",
+      "messages": 1,
+      "jsonSize": 3070045,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 3070045,
+          "ok": true,
+          "enc": 10570.968937499856,
+          "dec": 7469.137468749977
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 1018530,
+          "ok": true,
+          "enc": 96805.75749999844,
+          "dec": 20179.016375001083
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 399217,
+          "ok": true,
+          "enc": 63763.91799999692,
+          "dec": 14148.824812502426
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 456093,
+          "ok": true,
+          "enc": 21572.87599999836,
+          "dec": 13166.592812500312
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 2991956,
+          "ok": true,
+          "enc": 9777.763000001869,
+          "dec": 9623.629562500355
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 2845460,
+          "ok": true,
+          "enc": 2773.9648124997984,
+          "dec": 2503.321945312564
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 3001634,
+          "ok": true,
+          "enc": 4030.978265624981,
+          "dec": 4715.571031249965
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 1098502,
+          "ok": true,
+          "enc": 14087.600062499405,
+          "dec": 2023.5218984371386
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 405905,
+          "ok": true,
+          "enc": 24849.51356250167,
+          "dec": 4054.899624999962
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 375630,
+          "ok": true,
+          "enc": 56443.52124999568,
+          "dec": 6748.865875000774
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 1098467,
+          "ok": true,
+          "enc": 18609.967000000324,
+          "dec": 14707.68893749846
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 1029994,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 403673,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 459328,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 1016129,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 398129,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 450016,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 1027761,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 403209,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 459669,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 421350,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "mesh",
+      "title": "3D mesh (number arrays)",
+      "messages": 1,
+      "jsonSize": 642703,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 642703,
+          "ok": true,
+          "enc": 3681.08249999932,
+          "dec": 2615.373124997859
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 181402,
+          "ok": true,
+          "enc": 32667.752999986988,
+          "dec": 4402.964249995421
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 177469,
+          "ok": true,
+          "enc": 23126.35050000972,
+          "dec": 4816.411250001693
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 184547,
+          "ok": true,
+          "enc": 7044.814125001722,
+          "dec": 3424.1216875016107
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 382129,
+          "ok": true,
+          "enc": 2501.5595625009155,
+          "dec": 1070.412343749922
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 382726,
+          "ok": true,
+          "enc": 917.5807812498533,
+          "dec": 1190.3214687499712
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 383107,
+          "ok": true,
+          "enc": 1994.9001250024594,
+          "dec": 1069.0051875008066
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 278367,
+          "ok": true,
+          "enc": 7682.006250004633,
+          "dec": 2172.7282499996363
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 132632,
+          "ok": true,
+          "enc": 8990.799000006518,
+          "dec": 2690.7191874997807
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 124399,
+          "ok": true,
+          "enc": 15010.3919999965,
+          "dec": 3590.3633124980843
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 278367,
+          "ok": true,
+          "enc": 9537.087749995408,
+          "dec": 10092.608999999356
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 278286,
+          "ok": true,
+          "enc": 8866.603000002215,
+          "dec": 3812.760500000877
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 131417,
+          "ok": true,
+          "enc": 10662.722249995568,
+          "dec": 4552.918249995855
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 124907,
+          "ok": true,
+          "enc": 13775.04074999888,
+          "dec": 4426.273500001116
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 278286,
+          "ok": true,
+          "enc": 7901.389749997179,
+          "dec": 5819.904999996652
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 175962,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 152719,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 177683,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 175933,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 152887,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 174520,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 175873,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 152398,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 174624,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 134650,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 133815,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "marine_ik",
+      "title": "3D model (number arrays)",
+      "messages": 1,
+      "jsonSize": 1829120,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 1829120,
+          "ok": true,
+          "enc": 14335.771562502487,
+          "dec": 11583.227218750835
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 406104,
+          "ok": true,
+          "enc": 84938.9674999984,
+          "dec": 15157.515937498829
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 380702,
+          "ok": true,
+          "enc": 66981.91000000224,
+          "dec": 18906.236187500326
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 431239,
+          "ok": true,
+          "enc": 20908.470187499915,
+          "dec": 13350.148531249943
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 1500466,
+          "ok": true,
+          "enc": 13254.495937500906,
+          "dec": 6972.900000000664
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 1338037,
+          "ok": true,
+          "enc": 5410.377437499847,
+          "dec": 4758.211828125241
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 1536537,
+          "ok": true,
+          "enc": 10845.17209375008,
+          "dec": 7266.029750000598
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 539878,
+          "ok": true,
+          "enc": 54822.438000002876,
+          "dec": 15843.945249998796
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 290559,
+          "ok": true,
+          "enc": 61072.5622500031,
+          "dec": 16875.955062499997
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 279045,
+          "ok": true,
+          "enc": 71595.26299999561,
+          "dec": 23580.483062498388
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 539878,
+          "ok": true,
+          "enc": 34428.245750001224,
+          "dec": 28973.02937499626
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 539652,
+          "ok": true,
+          "enc": 48269.56637499825,
+          "dec": 19652.91750000324
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 290761,
+          "ok": true,
+          "enc": 46428.77799998678,
+          "dec": 18992.991750001238
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 278479,
+          "ok": true,
+          "enc": 58320.01149999269,
+          "dec": 20430.204937500093
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 539652,
+          "ok": true,
+          "enc": 33862.86087500048,
+          "dec": 27779.847375000827
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 613571,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 444794,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 520829,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 608374,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 439364,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 514921,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 617418,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 448670,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 522866,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 284325,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 284314,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "instruments",
+      "title": "Instrument data",
+      "messages": 1,
+      "jsonSize": 108313,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 108313,
+          "ok": true,
+          "enc": 217.1066640621575,
+          "dec": 225.85517968718705
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 3088,
+          "ok": true,
+          "enc": 569.3153750007696,
+          "dec": 304.924804687289
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 2390,
+          "ok": true,
+          "enc": 582.622812500631,
+          "dec": 307.55919531247855
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 3118,
+          "ok": true,
+          "enc": 370.9331562499756,
+          "dec": 309.8151171875543
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 84565,
+          "ok": true,
+          "enc": 717.7927343755073,
+          "dec": 811.5283437500693
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 10713,
+          "ok": true,
+          "enc": 442.6610234377222,
+          "dec": 96.40348828122569
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 87468,
+          "ok": true,
+          "enc": 701.6665781247866,
+          "dec": 602.7145468751769
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 7624,
+          "ok": true,
+          "enc": 687.8001718750966,
+          "dec": 429.09496093761845
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 2337,
+          "ok": true,
+          "enc": 798.2817812498979,
+          "dec": 511.6921562494099
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 2150,
+          "ok": true,
+          "enc": 884.2667968747264,
+          "dec": 475.96804687509575
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 7624,
+          "ok": true,
+          "enc": 1684.878031250264,
+          "dec": 1022.3640625008557
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 8033,
+          "ok": true,
+          "enc": 147.08087500002875,
+          "dec": 241.53961718752726
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 1846,
+          "ok": true,
+          "enc": 229.2664453125326,
+          "dec": 244.50305468735678
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 4538,
+          "ok": true,
+          "enc": 403.128328125149,
+          "dec": 387.1362968752692
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 1826,
+          "ok": true,
+          "enc": 594.0360156246243,
+          "dec": 491.82231250006225
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 1730,
+          "ok": true,
+          "enc": 665.7971093754895,
+          "dec": 452.7169921875611
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 4538,
+          "ok": true,
+          "enc": 1576.4123437493254,
+          "dec": 1069.8573437493906
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 2955,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 2306,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 2980,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 2212,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 2079,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 2378,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 2995,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 2379,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 2993,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 2281,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 1768,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 1964,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 1773,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "update-center",
+      "title": "Jenkins plugin list",
+      "messages": 1,
+      "jsonSize": 532959,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 532959,
+          "ok": true,
+          "enc": 2214.0092499976163,
+          "dec": 2083.265062497958
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 118608,
+          "ok": true,
+          "enc": 10052.085999996052,
+          "dec": 3397.4120000020775
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 104896,
+          "ok": true,
+          "enc": 11680.254750011954,
+          "dec": 3255.8541875005176
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 116698,
+          "ok": true,
+          "enc": 4549.959374999162,
+          "dec": 4241.643312499946
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 475913,
+          "ok": true,
+          "enc": 4938.3647499998915,
+          "dec": 7146.001749992138
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 354800,
+          "ok": true,
+          "enc": 3230.7814999985567,
+          "dec": 1396.3611250001122
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 479723,
+          "ok": true,
+          "enc": 2195.669437500328,
+          "dec": 2021.9415000028675
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 248856,
+          "ok": true,
+          "enc": 4933.130249999522,
+          "dec": 2696.4426249978715
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 99068,
+          "ok": true,
+          "enc": 6361.191500000132,
+          "dec": 3353.7956875006785
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 89393,
+          "ok": true,
+          "enc": 11982.57525000372,
+          "dec": 3858.1401250048657
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 248856,
+          "ok": true,
+          "enc": 10149.887499996112,
+          "dec": 6294.100999992224
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 126088,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 111543,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 122516,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 118313,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 105998,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 113417,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 125313,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 110823,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 121743,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 104057,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "apache_builds",
+      "title": "Apache build list",
+      "messages": 1,
+      "jsonSize": 94653,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 94653,
+          "ok": true,
+          "enc": 172.95178125004895,
+          "dec": 168.70284374999756
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 10352,
+          "ok": true,
+          "enc": 1115.5785312494118,
+          "dec": 301.4592656249988
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 9877,
+          "ok": true,
+          "enc": 1041.4118437493016,
+          "dec": 263.3494062497448
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 11574,
+          "ok": true,
+          "enc": 409.59061718740486,
+          "dec": 415.120937499978
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 84082,
+          "ok": true,
+          "enc": 616.124078125722,
+          "dec": 801.5695312496973
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 70948,
+          "ok": true,
+          "enc": 383.6313281249204,
+          "dec": 133.34017578108615
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 86050,
+          "ok": true,
+          "enc": 404.71576562504197,
+          "dec": 321.20333593775285
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 38012,
+          "ok": true,
+          "enc": 913.0040156251198,
+          "dec": 465.554609375431
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 8265,
+          "ok": true,
+          "enc": 1117.7587812508136,
+          "dec": 525.683671875413
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 7543,
+          "ok": true,
+          "enc": 1408.4121249998134,
+          "dec": 528.8722187497115
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 38012,
+          "ok": true,
+          "enc": 874.8440781246245,
+          "dec": 911.3855312498345
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 73331,
+          "ok": true,
+          "enc": 266.0030859374274,
+          "dec": 343.9677265623686
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 12840,
+          "ok": true,
+          "enc": 997.9576250007085,
+          "dec": 420.77187500035507
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 37853,
+          "ok": true,
+          "enc": 544.2766093747196,
+          "dec": 662.5329531252646
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 8167,
+          "ok": true,
+          "enc": 954.4603124995774,
+          "dec": 555.862046875518
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 7454,
+          "ok": true,
+          "enc": 1106.4217187504255,
+          "dec": 795.424156250192
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 37853,
+          "ok": true,
+          "enc": 1130.2128124989395,
+          "dec": 682.0904999995037
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 12795,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 12207,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 13223,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 12339,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 11638,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 12509,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 12702,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 12123,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 13088,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 7992,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 11935,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 12886,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 7909,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "random",
+      "title": "Random users",
+      "messages": 1,
+      "jsonSize": 461466,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 461466,
+          "ok": true,
+          "enc": 1908.8913750019856,
+          "dec": 2731.937749998906
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 68899,
+          "ok": true,
+          "enc": 8289.015249996737,
+          "dec": 3218.7169999997423
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 57979,
+          "ok": true,
+          "enc": 9815.667749993736,
+          "dec": 3350.879375000659
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 65187,
+          "ok": true,
+          "enc": 3035.130374999426,
+          "dec": 2987.27318750025
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 380054,
+          "ok": true,
+          "enc": 2819.004312499601,
+          "dec": 3723.2468750007683
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 269210,
+          "ok": true,
+          "enc": 2267.0199374988442,
+          "dec": 1416.261874999691
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 392800,
+          "ok": true,
+          "enc": 2589.0911874994345,
+          "dec": 2665.756562502793
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 64143,
+          "ok": true,
+          "enc": 5282.731375002186,
+          "dec": 1577.171062499474
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 34400,
+          "ok": true,
+          "enc": 5419.47487500147,
+          "dec": 1723.22106250067
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 29924,
+          "ok": true,
+          "enc": 6988.390124999569,
+          "dec": 1674.2620624991105
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 64143,
+          "ok": true,
+          "enc": 5534.658124997804,
+          "dec": 5145.488375004788
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 289893,
+          "ok": true,
+          "enc": 1416.1090937504923,
+          "dec": 2778.4422500008077
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 62167,
+          "ok": true,
+          "enc": 5909.268125004019,
+          "dec": 3730.1052499969956
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 64090,
+          "ok": true,
+          "enc": 3717.1130624992657,
+          "dec": 2700.7948749997013
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 33718,
+          "ok": true,
+          "enc": 5697.984124999493,
+          "dec": 2592.704937498638
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 29981,
+          "ok": true,
+          "enc": 7341.656500000681,
+          "dec": 2959.262687501905
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 64090,
+          "ok": true,
+          "enc": 8840.124249996734,
+          "dec": 8417.996000003768
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 67843,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 57105,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 65011,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 59201,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 51969,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 55721,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 68358,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 57326,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 66358,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 33713,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 55407,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 59598,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 32408,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "semanticscholar-corpus",
+      "title": "Papers (5,000)",
+      "messages": 1,
+      "jsonSize": 8588350,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 8588350,
+          "ok": true,
+          "enc": 37288.05937500147,
+          "dec": 29862.743749996298
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 3452216,
+          "ok": true,
+          "enc": 251157.30700001586,
+          "dec": 64591.07449998555
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 3058395,
+          "ok": true,
+          "enc": 457713.86000001803,
+          "dec": 74122.75700000464
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 3402675,
+          "ok": true,
+          "enc": 115797.06549999537,
+          "dec": 57207.64374999271
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 8020385,
+          "ok": true,
+          "enc": 56433.36474998796,
+          "dec": 74648.35675001086
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 6982650,
+          "ok": true,
+          "enc": 21853.55574999994,
+          "dec": 11663.863937501446
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 8049211,
+          "ok": true,
+          "enc": 36663.75350000453,
+          "dec": 44318.91387500218
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 6657495,
+          "ok": true,
+          "enc": 96162.88999997778,
+          "dec": 61404.73524999834
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 2861351,
+          "ok": true,
+          "enc": 207009.41850000527,
+          "dec": 71513.58574999904
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 2716871,
+          "ok": true,
+          "enc": 500461.0480000265,
+          "dec": 90652.82000000298
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 6657495,
+          "ok": true,
+          "enc": 117605.05799998646,
+          "dec": 92534.70249999373
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 6994674,
+          "ok": true,
+          "enc": 19574.312812499556,
+          "dec": 67028.44999999797
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 3452710,
+          "ok": true,
+          "enc": 245249.38899997505,
+          "dec": 95526.3804999995
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 6647380,
+          "ok": true,
+          "enc": 75148.51249998901,
+          "dec": 66112.44050000096
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 2973360,
+          "ok": true,
+          "enc": 137140.9220000205,
+          "dec": 73983.01749999519
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 2835653,
+          "ok": true,
+          "enc": 451012.183999992,
+          "dec": 82658.09450001689
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 6647380,
+          "ok": true,
+          "enc": 100093.48000001046,
+          "dec": 69802.95800000022
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 3495786,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 3090193,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 3435627,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 3412978,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 3013072,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 3350885,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 3489253,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 3089981,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 3427643,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 3066642,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 3028812,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 3376461,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 3068292,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "google_maps_api_response",
+      "title": "Google Maps API",
+      "messages": 1,
+      "jsonSize": 11812,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 11812,
+          "ok": true,
+          "enc": 31.151564453125502,
+          "dec": 40.963205078071496
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 1859,
+          "ok": true,
+          "enc": 105.40470117189216,
+          "dec": 55.2697880859796
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 1607,
+          "ok": true,
+          "enc": 169.83032421876487,
+          "dec": 52.01668847655583
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 1810,
+          "ok": true,
+          "enc": 107.01217968755827,
+          "dec": 91.46519726562019
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 8963,
+          "ok": true,
+          "enc": 87.53444335945915,
+          "dec": 170.56330078116844
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 4230,
+          "ok": true,
+          "enc": 62.23731835939361,
+          "dec": 22.691276855454134
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 9585,
+          "ok": true,
+          "enc": 74.67356835934424,
+          "dec": 59.066138671823865
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 3063,
+          "ok": true,
+          "enc": 127.68447851567544,
+          "dec": 85.81280664066071
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 1702,
+          "ok": true,
+          "enc": 172.859265624993,
+          "dec": 110.11236132810609
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 1620,
+          "ok": true,
+          "enc": 214.51616406261564,
+          "dec": 78.60401757807267
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 3063,
+          "ok": true,
+          "enc": 214.6301132811459,
+          "dec": 197.2318085936422
+        },
+        {
+          "name": "Protobuf",
+          "schema": "yes",
+          "size": 4667,
+          "ok": true,
+          "enc": 53.83355371094467,
+          "dec": 31.44362988280136
+        },
+        {
+          "name": "Protobuf + gzip (gRPC)",
+          "schema": "yes",
+          "size": 1759,
+          "ok": true,
+          "enc": 140.90121875005934,
+          "dec": 64.15900000001784
+        },
+        {
+          "name": "WirePack Schema",
+          "schema": "yes",
+          "size": 2995,
+          "ok": true,
+          "enc": 98.5232714842823,
+          "dec": 84.42381054680936
+        },
+        {
+          "name": "WirePack Schema + zstd",
+          "schema": "yes",
+          "size": 1646,
+          "ok": true,
+          "enc": 177.7095117186036,
+          "dec": 138.90230078118293
+        },
+        {
+          "name": "WirePack Schema + brotli",
+          "schema": "yes",
+          "size": 1598,
+          "ok": true,
+          "enc": 143.77994140636474,
+          "dec": 73.02566796874999
+        },
+        {
+          "name": "WirePack Schema (WASM)",
+          "schema": "yes",
+          "size": 2995,
+          "ok": true,
+          "enc": 154.89168359385985,
+          "dec": 192.76016015646746
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 1826,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 1602,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 1785,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 1680,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 1497,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 1629,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 1837,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 1617,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 1799,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 1668,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + brotli",
+          "schema": "yes",
+          "size": 1602,
+          "ok": true
+        },
+        {
+          "name": "Protobuf + zstd",
+          "schema": "yes",
+          "size": 1658,
+          "ok": true
+        },
+        {
+          "name": "WirePack Schema + gzip",
+          "schema": "yes",
+          "size": 1610,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "kind": "real",
+      "name": "amazon_cellphones",
+      "title": "Amazon cell phones (tabular)",
+      "messages": 1,
+      "jsonSize": 277674,
+      "rows": [
+        {
+          "name": "JSON",
+          "schema": "no",
+          "size": 277674,
+          "ok": true,
+          "enc": 1017.3835937512195,
+          "dec": 804.1946562498197
+        },
+        {
+          "name": "JSON + gzip",
+          "schema": "no",
+          "size": 48548,
+          "ok": true,
+          "enc": 4855.128374998458,
+          "dec": 1309.1625312499673
+        },
+        {
+          "name": "JSON + brotli",
+          "schema": "no",
+          "size": 44945,
+          "ok": true,
+          "enc": 5850.8591249992605,
+          "dec": 1483.2669687493762
+        },
+        {
+          "name": "JSON + zstd",
+          "schema": "no",
+          "size": 50442,
+          "ok": true,
+          "enc": 2494.411312502052,
+          "dec": 1172.2386250003183
+        },
+        {
+          "name": "MessagePack",
+          "schema": "no",
+          "size": 269513,
+          "ok": true,
+          "enc": 1347.1806874986214,
+          "dec": 2289.6441250013595
+        },
+        {
+          "name": "MessagePack (records)",
+          "schema": "no",
+          "size": 269616,
+          "ok": true,
+          "enc": 411.45466406305786,
+          "dec": 347.53242968781706
+        },
+        {
+          "name": "CBOR",
+          "schema": "no",
+          "size": 269767,
+          "ok": true,
+          "enc": 463.4886718758935,
+          "dec": 387.9467109372854
+        },
+        {
+          "name": "WirePack Dynamic",
+          "schema": "no",
+          "size": 255392,
+          "ok": true,
+          "enc": 2554.618374997517,
+          "dec": 779.5999218742509
+        },
+        {
+          "name": "WirePack Dynamic + zstd",
+          "schema": "no",
+          "size": 52536,
+          "ok": true,
+          "enc": 3450.6811875035055,
+          "dec": 1488.54106249928
+        },
+        {
+          "name": "WirePack Dynamic + brotli",
+          "schema": "no",
+          "size": 45011,
+          "ok": true,
+          "enc": 6624.742999993032,
+          "dec": 1265.7821562497702
+        },
+        {
+          "name": "WirePack Dynamic (WASM)",
+          "schema": "no",
+          "size": 255392,
+          "ok": true,
+          "enc": 2143.836437498976,
+          "dec": 2551.184875002946
+        },
+        {
+          "name": "MessagePack + gzip",
+          "schema": "no",
+          "size": 51890,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + brotli",
+          "schema": "no",
+          "size": 47397,
+          "ok": true
+        },
+        {
+          "name": "MessagePack + zstd",
+          "schema": "no",
+          "size": 53149,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + gzip",
+          "schema": "no",
+          "size": 51989,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + brotli",
+          "schema": "no",
+          "size": 47528,
+          "ok": true
+        },
+        {
+          "name": "MessagePack (records) + zstd",
+          "schema": "no",
+          "size": 53245,
+          "ok": true
+        },
+        {
+          "name": "CBOR + gzip",
+          "schema": "no",
+          "size": 51994,
+          "ok": true
+        },
+        {
+          "name": "CBOR + brotli",
+          "schema": "no",
+          "size": 47584,
+          "ok": true
+        },
+        {
+          "name": "CBOR + zstd",
+          "schema": "no",
+          "size": 53250,
+          "ok": true
+        },
+        {
+          "name": "WirePack Dynamic + gzip",
+          "schema": "no",
+          "size": 53833,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

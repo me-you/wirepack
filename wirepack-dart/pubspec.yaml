@@ -1,0 +1,19 @@
+name: wirepack
+description: >-
+  WirePack: adaptive binary serialization for Web APIs. Schema optional, optimization automatic.
+  Dart and Flutter implementation; produces the same bytes as the Rust implementation.
+version: 0.1.0
+homepage: https://github.com/me-you/wirepack
+repository: https://github.com/me-you/wirepack/tree/main/wirepack-dart
+issue_tracker: https://github.com/me-you/wirepack/issues
+topics:
+  - serialization
+  - binary
+  - messagepack
+  - protobuf
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.24.0

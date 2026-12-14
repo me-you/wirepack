@@ -1,0 +1,2 @@
+message Settings { theme: string = 1; lang: string = 2; push_enabled: bool = 3; }
+message UserProfile { id: i64 = 1; name: string = 2; email: string = 3; bio: string = 4; follower_count: i64 = 5; following_count: i64 = 6; created_at: string = 7; settings: Settings = 8; }

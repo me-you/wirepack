@@ -1,0 +1,2 @@
+message Actor { id: i64 = 1; name: string = 2; }
+message Notification { id: i64 = 1; type: string = 2; actor: Actor = 3; text: string? = 4; target_url: string = 5; created_at: string = 6; read: bool = 7; }

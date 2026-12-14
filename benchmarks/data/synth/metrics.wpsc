@@ -1,0 +1,2 @@
+message Point { ts: i64 = 1; cpu: f64 = 2; mem: f64 = 3; load1: f64 = 4; disk_read: i64 = 5; disk_write: i64 = 6; net_in: i64 = 7; net_out: i64 = 8; healthy: bool = 9; }
+message Series { host: string = 1; interval_sec: i32 = 2; points: [Point] = 3; }

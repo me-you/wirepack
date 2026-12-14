@@ -1,0 +1,5 @@
+message LogEntry {
+  ts: string = 1; level: string = 2; method: string = 3; path: string = 4; status: i32 = 5; latency_ms: f64 = 6;
+  bytes: i64 = 7; user_id: string? = 8; request_id: string = 9; ip: string = 10; user_agent: string = 11;
+}
+message LogBatch { service: string = 1; region: string = 2; logs: [LogEntry] = 3; }

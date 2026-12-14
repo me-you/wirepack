@@ -1,0 +1,9 @@
+message User { login: string = 1; avatar_url: string = 2; }
+message Label { name: string = 1; color: string = 2; }
+message Comment { author: User = 1; body: string = 2; created_at: string = 3; }
+message Issue { number: i64 = 1; title: string = 2; state: string = 3; labels: [Label] = 4; author: User = 5; comments: [Comment] = 6; }
+message Repo { name: string = 1; stars: i64 = 2; is_private: bool = 3; issues: [Issue] = 4; }
+message RepoConn { total_count: i64 = 1; nodes: [Repo] = 2; }
+message Org { login: string = 1; name: string = 2; repositories: RepoConn = 3; }
+message Data { organization: Org = 1; }
+message Query { data: Data = 1; }
