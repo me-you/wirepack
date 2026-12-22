@@ -12,6 +12,7 @@ WirePack のサイズと速度を、JSON（そのまま・gzip・brotli・zstd�
 | `data/real/` | simdjson のベンチマークにある実データの JSON 15 種類（`data/fetch_real.sh` で取得。リポジトリには含めない） |
 | `samples/` | テストと `src/bench.rs` で使う音楽 API のサンプル |
 | `src/bench_typed/` | 生成した構造体を使う Rust のベンチマーク（`data/gen_typed.py`） |
+| `src/bench_structs/` | データの形ごとに Rust の構造体へのデコードを測り、版どうしを比べる（[VERSIONS.md](VERSIONS.md)、英語） |
 
 ```sh
 data/fetch_real.sh                                   # 実データを取得
@@ -22,4 +23,5 @@ python3 data/run_rust.py                             # Rust のコマンド → 
 (cd ../wirepack-js && npm run build && node bench/compare.mjs)          # Node.js
 (cd ../wirepack-js && node bench/browser/run.mjs)                       # Chromium（Playwright が必要）
 python3 data/make_report.py                          # → COMPARISON.md
+python3 data/compare_versions.py v0.1.1 .            # ライブラリの版どうしの比較 → VERSIONS.md
 ```

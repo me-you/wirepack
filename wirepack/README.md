@@ -97,6 +97,14 @@ let mut enc = wirepack::Encoder::new();   // one per message type
 let bytes = enc.to_vec(&response)?;
 ```
 
+Structs, newtype structs, tuples, enums and maps work as they do with serde_json. Integers can have up to
+64 bits (`i128` and `u128` are an error). Map keys can be strings, characters, booleans, integers and enum
+variants without content; they are stored as strings. As with serde_json, integer and boolean keys cannot be
+read inside types that serde buffers: `#[serde(tag = "...")]`, `#[serde(untagged)]` and `#[serde(flatten)]`.
+With `#[serde(tag = "...", content = "...")]` this happens only when the content comes before the tag. The
+canonical form sorts keys, so there it depends on the names (`type` / `data` is affected, `kind` / `value` is
+not). Use string keys in these types.
+
 ### WirePack Schema
 
 ```text

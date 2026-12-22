@@ -13,7 +13,7 @@ Maven Central から依存関係を追加します。
 
 ```kotlin
 dependencies {
-    implementation("io.github.me-you:wirepack:0.1.1")
+    implementation("io.github.me-you:wirepack:0.1.2")
 }
 ```
 

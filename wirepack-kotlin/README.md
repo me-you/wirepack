@@ -14,7 +14,7 @@ Add the dependency from Maven Central:
 
 ```kotlin
 dependencies {
-    implementation("io.github.me-you:wirepack:0.1.1")
+    implementation("io.github.me-you:wirepack:0.1.2")
 }
 ```
 

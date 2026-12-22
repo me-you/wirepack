@@ -484,6 +484,35 @@ mod generated_code {
 
     #[test]
     fn deep_recursion_is_an_error() {
+        // With the raised limit below, an unoptimized build needs a little more than the 2 MiB stack
+        // of a test thread to decode 200 levels with a run-time schema. The default limit fits in 2 MiB
+        std::thread::Builder::new().stack_size(16 << 20).spawn(deep_recursion).unwrap().join().unwrap();
+    }
+
+    /// The default maximum depth protects the 2 MiB stack of a thread, in unoptimized builds too
+    #[test]
+    fn default_depth_fits_in_a_thread_stack() {
+        use music::Comment;
+        let chain = |n: i64| {
+            let mut c = Comment { id: 0, ..Default::default() };
+            for i in 1..n {
+                c = Comment { id: i, replies: vec![c], ..Default::default() };
+            }
+            crate::schema::to_vec(&c)
+        };
+        let s = Schema::parse(include_str!("../tests/data/music.wpsc")).unwrap();
+        let depth = i64::from(crate::DecodeLimits::DEFAULT.max_depth);
+        let (deepest, too_deep) = (chain(depth), chain(depth + 1));
+        let run = move || {
+            assert!(crate::schema::from_slice::<Comment>(&deepest).is_ok());
+            assert!(s.decode("Comment", &deepest).is_ok());
+            assert!(crate::schema::from_slice::<Comment>(&too_deep).is_err());
+            assert!(s.decode("Comment", &too_deep).is_err());
+        };
+        std::thread::Builder::new().stack_size(2 << 20).spawn(run).unwrap().join().unwrap();
+    }
+
+    fn deep_recursion() {
         use music::Comment;
         // A chain of 200 replies: deeper than the default maximum depth (each message is a level)
         let mut c = Comment { id: 0, ..Default::default() };

@@ -20,7 +20,7 @@ plugins {
 }
 
 group = "io.github.me-you"
-version = "0.1.1"
+version = "0.1.2"
 
 repositories { mavenCentral() }
 

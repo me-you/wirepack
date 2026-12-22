@@ -91,6 +91,14 @@ let mut enc = wirepack::Encoder::new();   // メッセージの種類ごとに 1
 let bytes = enc.to_vec(&response)?;
 ```
 
+構造体・newtype 構造体・タプル・enum・map は serde_json と同じように扱えます。整数は 64 ビットまでです
+（`i128` と `u128` はエラー）。map のキーには文字列・文字・真偽値・整数・中身のない enum のバリアントを使え、
+文字列として保存されます。serde_json と同じく、serde が内容をいったん溜める型（`#[serde(tag = "...")]`、
+`#[serde(untagged)]`、`#[serde(flatten)]`）の中では、整数と真偽値のキーを読めません。
+`#[serde(tag = "...", content = "...")]` では、内容がタグより先に来たときだけ同じ制約があります。canonical 形式は
+キーを並べ替えるため、名前によって決まります（`type` / `data` は該当し、`kind` / `value` は該当しません）。
+これらの型では文字列のキーを使ってください。
+
 ### WirePack Schema
 
 ```text

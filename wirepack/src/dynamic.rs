@@ -1530,6 +1530,8 @@ pub enum Node<'a> {
         n: usize,
         keys: Vec<&'a str>,
         cols: Vec<Col<'a>>,
+        /// Not used
+        #[doc(hidden)]
         fmap: FieldMap,
     },
     ColArr {
@@ -1543,18 +1545,10 @@ pub enum Node<'a> {
     },
 }
 
-/// Map from table columns to struct field numbers. Built once from the first row and reused for the other rows
+/// Not used. Kept, with the `fmap` fields, so that code written for 0.1.0 and 0.1.1 still compiles
+#[doc(hidden)]
 #[derive(Default)]
-pub struct FieldMap(std::cell::OnceCell<(usize, Vec<Option<u64>>)>);
-impl FieldMap {
-    fn get(&self, keys: &[&str], fields: &'static [&'static str]) -> Option<&[Option<u64>]> {
-        let id = fields.as_ptr() as usize;
-        let m = self
-            .0
-            .get_or_init(|| (id, keys.iter().map(|k| fields.iter().position(|f| f == k).map(|p| p as u64)).collect()));
-        if m.0 == id { Some(&m.1) } else { None }
-    }
-}
+pub struct FieldMap(());
 
 pub enum Col<'a> {
     Null,
@@ -1570,6 +1564,8 @@ pub enum Col<'a> {
     Table {
         keys: Vec<&'a str>,
         cols: Vec<Col<'a>>,
+        /// Not used
+        #[doc(hidden)]
         fmap: FieldMap,
     },
     /// `offs[i]..offs[i + 1]` are the elements of row `i`
@@ -1612,7 +1608,9 @@ impl<'a> P<'a> {
 /// never a crash.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct DecodeLimits {
-    /// Maximum nesting of arrays, objects, columns and schema messages (default 128)
+    /// Maximum nesting of arrays, objects, columns and schema messages (default 128). Decoding is
+    /// recursive, so a larger limit needs a larger stack: the default fits in the 2 MiB stack of a
+    /// thread even in unoptimized builds, but a limit of a few hundred may not
     pub max_depth: u32,
     /// Maximum number of values a single decode call may produce, counted over the whole
     /// message: every element of an array or object, every row of a table, every entry of
@@ -2159,19 +2157,123 @@ fn visit_cow<'de, Vi: de::Visitor<'de>>(s: &Cow<'de, str>, v: Vi) -> R<Vi::Value
     }
 }
 
+/// Gives an array to the visitor and checks that it read every element. Without the check, reading
+/// `[1, 2, 3]` as `(u8, u8)` would silently drop the last element.
+/// `size_hint` of every `SeqAccess` in this file must be the exact number of elements left
+#[inline]
+fn visit_array<'de, A, Vi>(mut items: A, v: Vi) -> R<Vi::Value>
+where
+    A: de::SeqAccess<'de, Error = Error>,
+    Vi: de::Visitor<'de>,
+{
+    let len = items.size_hint().unwrap_or(0);
+    let value = v.visit_seq(&mut items)?;
+    let left = items.size_hint();
+    debug_assert!(left.is_some(), "size_hint must be exact");
+    match left {
+        None | Some(0) => Ok(value),
+        Some(_) => Err(de::Error::invalid_length(len, &"fewer elements in array")),
+    }
+}
+
+/// Reads an externally tagged enum from what `deserialize_any` finds: a string is a unit variant,
+/// an object with one key is any other variant (the key is the variant name)
+struct EnumVisitor<V>(V);
+
+impl<'de, V: de::Visitor<'de>> de::Visitor<'de> for EnumVisitor<V> {
+    type Value = V::Value;
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0.expecting(f)
+    }
+    fn visit_str<E: de::Error>(self, s: &str) -> Result<Self::Value, E> {
+        self.0.visit_enum(de::value::StrDeserializer::<E>::new(s))
+    }
+    fn visit_borrowed_str<E: de::Error>(self, s: &'de str) -> Result<Self::Value, E> {
+        self.0.visit_enum(de::value::BorrowedStrDeserializer::<E>::new(s))
+    }
+    fn visit_string<E: de::Error>(self, s: String) -> Result<Self::Value, E> {
+        self.visit_str(&s)
+    }
+    fn visit_map<A: de::MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
+        self.0.visit_enum(MapEnum(map))
+    }
+}
+
+/// An object with one key, read as an enum variant
+struct MapEnum<A>(A);
+
+impl<'de, A: de::MapAccess<'de>> de::EnumAccess<'de> for MapEnum<A> {
+    type Error = A::Error;
+    type Variant = MapVariant<A>;
+    fn variant_seed<S: de::DeserializeSeed<'de>>(mut self, seed: S) -> Result<(S::Value, Self::Variant), A::Error> {
+        match self.0.next_key_seed(seed)? {
+            Some(key) => Ok((key, MapVariant(self.0))),
+            None => Err(de::Error::invalid_length(0, &"an object with one key (the variant name)")),
+        }
+    }
+}
+
+struct MapVariant<A>(A);
+
+impl<A> MapVariant<A> {
+    /// The object must have exactly one key
+    fn end<'de, T>(mut self, value: T) -> Result<T, A::Error>
+    where
+        A: de::MapAccess<'de>,
+    {
+        match self.0.next_key::<de::IgnoredAny>()? {
+            None => Ok(value),
+            Some(_) => Err(de::Error::invalid_length(2, &"an object with one key (the variant name)")),
+        }
+    }
+}
+
+impl<'de, A: de::MapAccess<'de>> de::VariantAccess<'de> for MapVariant<A> {
+    type Error = A::Error;
+    fn unit_variant(mut self) -> Result<(), A::Error> {
+        let () = self.0.next_value()?;
+        self.end(())
+    }
+    fn newtype_variant_seed<S: de::DeserializeSeed<'de>>(mut self, seed: S) -> Result<S::Value, A::Error> {
+        let v = self.0.next_value_seed(seed)?;
+        self.end(v)
+    }
+    fn tuple_variant<V: de::Visitor<'de>>(mut self, _len: usize, visitor: V) -> Result<V::Value, A::Error> {
+        let v = self.0.next_value_seed(SeqSeed(visitor))?;
+        self.end(v)
+    }
+    fn struct_variant<V: de::Visitor<'de>>(
+        mut self,
+        _fields: &'static [&'static str],
+        visitor: V,
+    ) -> Result<V::Value, A::Error> {
+        let v = self.0.next_value_seed(MapSeed(visitor))?;
+        self.end(v)
+    }
+}
+
+struct SeqSeed<V>(V);
+impl<'de, V: de::Visitor<'de>> de::DeserializeSeed<'de> for SeqSeed<V> {
+    type Value = V::Value;
+    fn deserialize<D: de::Deserializer<'de>>(self, d: D) -> Result<V::Value, D::Error> {
+        d.deserialize_seq(self.0)
+    }
+}
+
+struct MapSeed<V>(V);
+impl<'de, V: de::Visitor<'de>> de::DeserializeSeed<'de> for MapSeed<V> {
+    type Value = V::Value;
+    fn deserialize<D: de::Deserializer<'de>>(self, d: D) -> Result<V::Value, D::Error> {
+        d.deserialize_map(self.0)
+    }
+}
+
 macro_rules! forward_rest {
     () => {
         serde::forward_to_deserialize_any! {
             bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
-            bytes byte_buf unit unit_struct newtype_struct seq tuple
-            tuple_struct map struct enum identifier ignored_any
-        }
-    };
-    (no_struct) => {
-        serde::forward_to_deserialize_any! {
-            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
-            bytes byte_buf unit unit_struct newtype_struct seq tuple
-            tuple_struct map enum identifier ignored_any
+            bytes byte_buf unit unit_struct seq tuple
+            tuple_struct map struct identifier ignored_any
         }
     };
 }
@@ -2186,17 +2288,115 @@ impl<'de> de::Deserializer<'de> for &Node<'de> {
             Node::U64(u) => v.visit_u64(*u),
             Node::F64(f) => v.visit_f64(*f),
             Node::Str(s) => visit_cow(s, v),
-            Node::Arr(xs) => v.visit_seq(NodeSeq(xs.iter())),
+            Node::Arr(xs) => visit_array(NodeSeq(xs.iter()), v),
             Node::Obj(kv) => v.visit_map(NodeMap { it: kv.iter(), val: None }),
-            Node::Table { n, keys, cols, fmap } => v.visit_seq(TableSeq { keys, cols, fmap, i: 0, n: *n }),
-            Node::ColArr { n, col } => v.visit_seq(ColSeq { col, i: 0, end: *n }),
+            Node::Table { n, keys, cols, .. } => visit_array(TableSeq { keys, cols, i: 0, n: *n }, v),
+            Node::ColArr { n, col } => visit_array(ColSeq { col, i: 0, end: *n }, v),
             Node::MapCol { keys, vals } => v.visit_map(MapColAccess { keys, vals, i: 0 }),
         }
     }
     fn deserialize_option<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
         if matches!(self, Node::Null) { v.visit_none() } else { v.visit_some(self) }
     }
+    /// A newtype struct is written as the value it holds
+    fn deserialize_newtype_struct<Vi: de::Visitor<'de>>(self, _name: &'static str, v: Vi) -> R<Vi::Value> {
+        v.visit_newtype_struct(self)
+    }
+    /// Enums are written the way serde_json writes them: a unit variant as its name, any other
+    /// variant as an object with one key (the name) holding its content
+    fn deserialize_enum<Vi: de::Visitor<'de>>(
+        self,
+        _name: &'static str,
+        _variants: &'static [&'static str],
+        v: Vi,
+    ) -> R<Vi::Value> {
+        self.deserialize_any(EnumVisitor(v))
+    }
     forward_rest!();
+}
+
+/// An object key. Keys are always stored as strings, so integer and boolean keys
+/// (`BTreeMap<u32, _>` and so on) are parsed back from their text
+#[derive(Clone, Copy)]
+struct KeyDe<'x, 'de> {
+    key: &'x str,
+    /// The same key, when it is borrowed from the input
+    input: Option<&'de str>,
+}
+impl<'de> KeyDe<'de, 'de> {
+    #[inline]
+    fn borrowed(key: &'de str) -> Self {
+        KeyDe { key, input: Some(key) }
+    }
+}
+
+/// Parses an integer key. Only the form the encoder writes is accepted (no `+`, `-0` or leading zeros),
+/// so that two different keys never become the same number
+fn parse_int_key<T: std::str::FromStr>(key: &str) -> Option<T> {
+    let digits = key.strip_prefix('-').unwrap_or(key);
+    let plain = match digits.as_bytes() {
+        b"0" => digits.len() == key.len(),
+        [b'1'..=b'9', ..] => true,
+        _ => false,
+    };
+    if plain { key.parse().ok() } else { None }
+}
+
+macro_rules! int_key {
+    ($($method:ident $visit:ident $t:ty;)*) => {$(
+        fn $method<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
+            match parse_int_key::<$t>(self.key) {
+                Some(n) => v.$visit(n),
+                None => self.deserialize_any(v),
+            }
+        }
+    )*};
+}
+
+impl<'x, 'de> de::Deserializer<'de> for KeyDe<'x, 'de> {
+    type Error = Error;
+    #[inline]
+    fn deserialize_any<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
+        match self.input {
+            Some(s) => v.visit_borrowed_str(s),
+            None => v.visit_str(self.key),
+        }
+    }
+    int_key! {
+        deserialize_i8 visit_i64 i64;
+        deserialize_i16 visit_i64 i64;
+        deserialize_i32 visit_i64 i64;
+        deserialize_i64 visit_i64 i64;
+        deserialize_u8 visit_u64 u64;
+        deserialize_u16 visit_u64 u64;
+        deserialize_u32 visit_u64 u64;
+        deserialize_u64 visit_u64 u64;
+    }
+    fn deserialize_bool<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
+        match self.key {
+            "true" => v.visit_bool(true),
+            "false" => v.visit_bool(false),
+            _ => self.deserialize_any(v),
+        }
+    }
+    fn deserialize_option<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
+        v.visit_some(self)
+    }
+    fn deserialize_newtype_struct<Vi: de::Visitor<'de>>(self, _name: &'static str, v: Vi) -> R<Vi::Value> {
+        v.visit_newtype_struct(self)
+    }
+    fn deserialize_enum<Vi: de::Visitor<'de>>(
+        self,
+        _name: &'static str,
+        _variants: &'static [&'static str],
+        v: Vi,
+    ) -> R<Vi::Value> {
+        self.deserialize_any(EnumVisitor(v))
+    }
+    serde::forward_to_deserialize_any! {
+        i128 u128 f32 f64 char str string bytes byte_buf unit unit_struct seq tuple
+        tuple_struct map struct identifier ignored_any
+    }
 }
 
 struct NodeSeq<'x, 'de>(std::slice::Iter<'x, Node<'de>>);
@@ -2223,7 +2423,7 @@ impl<'x, 'de> de::MapAccess<'de> for NodeMap<'x, 'de> {
         match self.it.next() {
             Some((k, v)) => {
                 self.val = Some(v);
-                seed.deserialize(de::value::BorrowedStrDeserializer::<Error>::new(k)).map(Some)
+                seed.deserialize(KeyDe::borrowed(k)).map(Some)
             }
             None => Ok(None),
         }
@@ -2248,10 +2448,11 @@ impl<'x, 'de> de::MapAccess<'de> for MapColAccess<'x, 'de> {
         let Some(k) = self.keys.get(self.i) else {
             return Ok(None);
         };
-        match k {
-            Cow::Borrowed(b) => seed.deserialize(de::value::BorrowedStrDeserializer::<Error>::new(b)).map(Some),
-            Cow::Owned(o) => seed.deserialize(de::value::StrDeserializer::<Error>::new(o)).map(Some),
-        }
+        let key = match k {
+            Cow::Borrowed(b) => KeyDe::borrowed(b),
+            Cow::Owned(o) => KeyDe { key: o, input: None },
+        };
+        seed.deserialize(key).map(Some)
     }
     fn next_value_seed<S: de::DeserializeSeed<'de>>(&mut self, seed: S) -> R<S::Value> {
         let i = self.i;
@@ -2287,7 +2488,6 @@ impl<'x, 'de> de::SeqAccess<'de> for TupleSeq<'x, 'de> {
 struct TableSeq<'x, 'de> {
     keys: &'x [&'de str],
     cols: &'x [Col<'de>],
-    fmap: &'x FieldMap,
     i: usize,
     n: usize,
 }
@@ -2297,7 +2497,7 @@ impl<'x, 'de> de::SeqAccess<'de> for TableSeq<'x, 'de> {
         if self.i >= self.n {
             return Ok(None);
         }
-        let row = RowDe { keys: self.keys, cols: self.cols, fmap: self.fmap, i: self.i };
+        let row = RowDe { keys: self.keys, cols: self.cols, i: self.i };
         self.i += 1;
         seed.deserialize(row).map(Some)
     }
@@ -2311,34 +2511,36 @@ impl<'x, 'de> de::SeqAccess<'de> for TableSeq<'x, 'de> {
 struct RowDe<'x, 'de> {
     keys: &'x [&'de str],
     cols: &'x [Col<'de>],
-    fmap: &'x FieldMap,
     i: usize,
 }
 impl<'x, 'de> de::Deserializer<'de> for RowDe<'x, 'de> {
     type Error = Error;
     fn deserialize_any<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
-        v.visit_map(RowMap { row: self, j: 0, idx: None })
+        v.visit_map(RowMap { row: self, j: 0 })
     }
     fn deserialize_option<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
         v.visit_some(self)
     }
-    /// When reading into a struct, pass field numbers instead of key names (no string comparison)
-    fn deserialize_struct<Vi: de::Visitor<'de>>(
+    /// A newtype struct is written as the value it holds
+    fn deserialize_newtype_struct<Vi: de::Visitor<'de>>(self, _name: &'static str, v: Vi) -> R<Vi::Value> {
+        v.visit_newtype_struct(self)
+    }
+    /// Enums are written the way serde_json writes them: a unit variant as its name, any other
+    /// variant as an object with one key (the name) holding its content
+    fn deserialize_enum<Vi: de::Visitor<'de>>(
         self,
         _name: &'static str,
-        fields: &'static [&'static str],
+        _variants: &'static [&'static str],
         v: Vi,
     ) -> R<Vi::Value> {
-        let idx = self.fmap.get(self.keys, fields);
-        v.visit_map(RowMap { row: self, j: 0, idx })
+        self.deserialize_any(EnumVisitor(v))
     }
-    forward_rest!(no_struct);
+    forward_rest!();
 }
 
 struct RowMap<'x, 'de> {
     row: RowDe<'x, 'de>,
     j: usize,
-    idx: Option<&'x [Option<u64>]>,
 }
 impl<'x, 'de> de::MapAccess<'de> for RowMap<'x, 'de> {
     type Error = Error;
@@ -2353,10 +2555,9 @@ impl<'x, 'de> de::MapAccess<'de> for RowMap<'x, 'de> {
         let Some(k) = self.row.keys.get(self.j) else {
             return Ok(None);
         };
-        match self.idx.and_then(|m| m[self.j]) {
-            Some(fi) => seed.deserialize(de::value::U64Deserializer::<Error>::new(fi)).map(Some),
-            None => seed.deserialize(de::value::BorrowedStrDeserializer::<Error>::new(k)).map(Some),
-        }
+        // Always the name, never a field number: the field list that serde passes to `deserialize_struct` also
+        // holds the names given with `#[serde(alias)]`, so a position in it is not the number of the field
+        seed.deserialize(KeyDe::borrowed(k)).map(Some)
     }
     fn next_value_seed<S: de::DeserializeSeed<'de>>(&mut self, seed: S) -> R<S::Value> {
         let col = self.row.cols.get(self.j).ok_or("value before key")?;
@@ -2399,35 +2600,31 @@ impl<'x, 'de> de::Deserializer<'de> for ColElem<'x, 'de> {
                 let j = map[i];
                 if j == u32::MAX { v.visit_unit() } else { ColElem { col: inner, i: j as usize }.deserialize_any(v) }
             }
-            Col::Table { keys, cols, fmap } => {
-                v.visit_map(RowMap { row: RowDe { keys, cols, fmap, i }, j: 0, idx: None })
-            }
-            Col::List { offs, inner } => v.visit_seq(ColSeq { col: inner, i: offs[i], end: offs[i + 1] }),
+            Col::Table { keys, cols, .. } => v.visit_map(RowMap { row: RowDe { keys, cols, i }, j: 0 }),
+            Col::List { offs, inner } => visit_array(ColSeq { col: inner, i: offs[i], end: offs[i + 1] }, v),
             Col::Generic(ns) => (&ns[i]).deserialize_any(v),
             Col::Sparse { map, inner } => ColElem { col: inner, i: map[i] as usize }.deserialize_any(v),
-            Col::Tuple(cols) => v.visit_seq(TupleSeq { cols, i, j: 0 }),
+            Col::Tuple(cols) => visit_array(TupleSeq { cols, i, j: 0 }, v),
         }
     }
     fn deserialize_option<Vi: de::Visitor<'de>>(self, v: Vi) -> R<Vi::Value> {
         if self.is_null() { v.visit_none() } else { v.visit_some(self) }
     }
-    fn deserialize_struct<Vi: de::Visitor<'de>>(
+    /// A newtype struct is written as the value it holds
+    fn deserialize_newtype_struct<Vi: de::Visitor<'de>>(self, _name: &'static str, v: Vi) -> R<Vi::Value> {
+        v.visit_newtype_struct(self)
+    }
+    /// Enums are written the way serde_json writes them: a unit variant as its name, any other
+    /// variant as an object with one key (the name) holding its content
+    fn deserialize_enum<Vi: de::Visitor<'de>>(
         self,
-        name: &'static str,
-        fields: &'static [&'static str],
+        _name: &'static str,
+        _variants: &'static [&'static str],
         v: Vi,
     ) -> R<Vi::Value> {
-        match self.col {
-            Col::Table { keys, cols, fmap } => {
-                RowDe { keys, cols, fmap, i: self.i }.deserialize_struct(name, fields, v)
-            }
-            Col::Nullable { map, inner } | Col::Sparse { map, inner } if map[self.i] != u32::MAX => {
-                ColElem { col: inner, i: map[self.i] as usize }.deserialize_struct(name, fields, v)
-            }
-            _ => self.deserialize_any(v),
-        }
+        self.deserialize_any(EnumVisitor(v))
     }
-    forward_rest!(no_struct);
+    forward_rest!();
 }
 
 /// One row of a list column (a slice of the flattened elements)

@@ -1,6 +1,6 @@
 {
   "name": "wirepack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "WirePack: adaptive binary serialization for Web APIs. Schema optional, optimization automatic. Pure JavaScript, with an optional WebAssembly build.",
   "keywords": [
     "serialization",

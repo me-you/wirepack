@@ -12,6 +12,7 @@ Protocol Buffers. The results are in [COMPARISON.md](COMPARISON.md). This direct
 | `data/real/` | 15 real-world JSON files from the simdjson benchmarks (`data/fetch_real.sh`; not in the repository) |
 | `samples/` | Music API samples used by the tests and `src/bench.rs` |
 | `src/bench_typed/` | Rust benchmark with generated structs (`data/gen_typed.py`) |
+| `src/bench_structs/` | Decoding into Rust structs by shape of the data, used to compare versions ([VERSIONS.md](VERSIONS.md)) |
 
 ```sh
 data/fetch_real.sh                                   # real-world data
@@ -22,4 +23,5 @@ python3 data/run_rust.py                             # Rust CLI -> data/rust_mea
 (cd ../wirepack-js && npm run build && node bench/compare.mjs)          # Node.js
 (cd ../wirepack-js && node bench/browser/run.mjs)                       # Chromium (needs Playwright)
 python3 data/make_report.py                          # -> COMPARISON.md
+python3 data/compare_versions.py v0.1.1 .            # versions of the library -> VERSIONS.md
 ```

@@ -1,0 +1,98 @@
+// Structs for src/bench_structs/main.rs (`wirepack generate structs.wpsc --rust api.rs`)
+message Ints5 {
+  id: u32 = 1;
+  price: u32 = 2;
+  stock: u32 = 3;
+  rank: u32 = 4;
+  score: u32 = 5;
+}
+message Ints10 {
+  id: u32 = 1;
+  price: u32 = 2;
+  stock: u32 = 3;
+  rank: u32 = 4;
+  score: u32 = 5;
+  views: u32 = 6;
+  likes: u32 = 7;
+  shares: u32 = 8;
+  total: u32 = 9;
+  width: u32 = 10;
+}
+message Ints20 {
+  id: u32 = 1;
+  price: u32 = 2;
+  stock: u32 = 3;
+  rank: u32 = 4;
+  score: u32 = 5;
+  views: u32 = 6;
+  likes: u32 = 7;
+  shares: u32 = 8;
+  total: u32 = 9;
+  width: u32 = 10;
+  height: u32 = 11;
+  depth: u32 = 12;
+  weight: u32 = 13;
+  left: u32 = 14;
+  right: u32 = 15;
+  top: u32 = 16;
+  bottom: u32 = 17;
+  start: u32 = 18;
+  end: u32 = 19;
+  count: u32 = 20;
+}
+message LongNames {
+  customer_billing_address_identifier: u32 = 1;
+  customer_shipping_address_identifier: u32 = 2;
+  customer_primary_contact_identifier: u32 = 3;
+  customer_secondary_contact_identifier: u32 = 4;
+  customer_preferred_warehouse_identifier: u32 = 5;
+  customer_preferred_carrier_identifier: u32 = 6;
+  customer_account_manager_identifier: u32 = 7;
+  customer_loyalty_program_identifier: u32 = 8;
+  customer_subscription_plan_identifier: u32 = 9;
+  customer_payment_method_identifier: u32 = 10;
+}
+message Mixed {
+  id: u32 = 1;
+  name: string = 2;
+  email: string = 3;
+  score: f64 = 4;
+  active: bool = 5;
+  tags: [string] = 6;
+  created_at: string = 7;
+  age: u32? = 8;
+  city: string = 9;
+  plan: string = 10;
+}
+message Nested {
+  id: u32 = 1;
+  inner: Ints5 = 2;
+  items: [Ints5] = 3;
+}
+message Nullable {
+  id: u32 = 1;
+  a: u32? = 2;
+  b: u32? = 3;
+  inner: Ints5? = 4;
+}
+message Ints5List {
+  items: [Ints5] = 1;
+}
+message Ints10List {
+  items: [Ints10] = 1;
+}
+message Ints20List {
+  items: [Ints20] = 1;
+}
+message LongNamesList {
+  items: [LongNames] = 1;
+}
+message MixedList {
+  items: [Mixed] = 1;
+}
+message NestedList {
+  items: [Nested] = 1;
+}
+message NullableList {
+  items: [Nullable] = 1;
+}
